@@ -542,6 +542,89 @@
       "seo_description": "Estátua do Homem de Ferro clássico dos quadrinhos, 20 cm com base de fumaça, impressa em 3D em 5 cores. Compra direta com a Kaevy3D e retirada combinada em Serra–ES.",
       "palco": false,
       "shopee": 129.9
+    },
+    {
+      "id": "turma-do-chaves-croche",
+      "nome": "Turma do Chaves estilo crochê",
+      "titulo": "Turma do Chaves estilo crochê — 12 cm (escolha o personagem)",
+      "categoria": "colecionaveis",
+      "ordem": 1.52,
+      "destaque": true,
+      "ativo": true,
+      "preco_manual": 59.9,
+      "img": "turma-do-chaves-croche.jpg",
+      "galeria": [
+        {
+          "src": "img/p/turma-do-chaves-croche/01-turma-vila",
+          "alt": "Sete bonecos da Turma do Chaves com textura de crochê na frente de um cenário da vila: Professor Girafales, Dona Florinda, Seu Madruga, Seu Barriga, Chiquinha, Chaves e Kiko"
+        },
+        {
+          "src": "img/p/turma-do-chaves-croche/02-turma-fundo-branco",
+          "alt": "Os sete bonecos da Turma do Chaves estilo crochê lado a lado em fundo branco"
+        },
+        {
+          "src": "img/p/turma-do-chaves-croche/03-chaves",
+          "alt": "Boneco do Chaves com chapéu verde de abas, camiseta listrada, suspensório laranja e calça marrom"
+        },
+        {
+          "src": "img/p/turma-do-chaves-croche/04-chiquinha",
+          "alt": "Boneca da Chiquinha com maria-chiquinhas, óculos e vestido vermelho com colete verde"
+        },
+        {
+          "src": "img/p/turma-do-chaves-croche/05-kiko",
+          "alt": "Boneco do Kiko com roupa de marinheiro, gravatinha vermelha e gorro colorido"
+        },
+        {
+          "src": "img/p/turma-do-chaves-croche/06-seu-madruga",
+          "alt": "Boneco do Seu Madruga com boné azul, camiseta preta, calça azul e bigode"
+        },
+        {
+          "src": "img/p/turma-do-chaves-croche/07-dona-florinda",
+          "alt": "Boneca da Dona Florinda com bobes coloridos no cabelo e vestido azul com florzinha"
+        },
+        {
+          "src": "img/p/turma-do-chaves-croche/08-professor-girafales",
+          "alt": "Boneco do Professor Girafales de terno cinza, chapéu preto, charuto e rosa vermelha na mão"
+        },
+        {
+          "src": "img/p/turma-do-chaves-croche/09-seu-barriga",
+          "alt": "Boneco do Seu Barriga de terno marrom, gravata vermelha e óculos quadrados"
+        },
+        {
+          "src": "img/p/turma-do-chaves-croche/10-tamanho-na-mao",
+          "alt": "Boneco do Chaves segurado na mão, mostrando o tamanho de cerca de 12 cm"
+        }
+      ],
+      "resumo": "12 cm · textura de crochê · 7 personagens para escolher",
+      "diferencial": "A vila inteira em 3D: escolha o seu personagem.",
+      "headline": "A turma da vila com textura de crochê: escolha entre Chaves, Chiquinha, Kiko, Seu Madruga, Dona Florinda, Professor Girafales e Seu Barriga.",
+      "descricao": "Bonecos colecionáveis da Turma do Chaves com textura de ponto de crochê, impressos em 3D, com cerca de 12 cm de altura. Cada parte é impressa na cor do personagem, sem pintura, e montada à mão. Escolha o personagem: Chaves, Chiquinha, Kiko, Seu Madruga, Dona Florinda, Professor Girafales ou Seu Barriga. O preço é por boneco. Feito sob encomenda, fica pronto em até 5 dias. Ótimo para a estante, a mesa do escritório ou de presente para quem cresceu assistindo à turma da vila.",
+      "caracteristicas": [
+        "Tamanho: aprox. 12 cm de altura (varia um pouco de personagem para personagem)",
+        "Personagens: Chaves, Chiquinha, Kiko, Seu Madruga, Dona Florinda, Professor Girafales e Seu Barriga",
+        "Cores: cada parte impressa na cor do personagem, sem pintura",
+        "Material: PLA, impresso em 3D e montado à mão",
+        "Preço por boneco (1 personagem)",
+        "Feito sob encomenda: pronto em até 5 dias"
+      ],
+      "selos": [],
+      "variacoes": [
+        {
+          "nome": "Personagem",
+          "opcoes": [
+            "Chaves",
+            "Chiquinha",
+            "Kiko",
+            "Seu Madruga",
+            "Dona Florinda",
+            "Professor Girafales",
+            "Seu Barriga"
+          ]
+        }
+      ],
+      "disponibilidade": "a_confirmar",
+      "seo_description": "Bonecos da Turma do Chaves estilo crochê, 12 cm, impressos em 3D: Chaves, Chiquinha, Kiko, Seu Madruga, Dona Florinda, Professor Girafales e Seu Barriga. Compra direta com a Kaevy3D e retirada combinada em Serra–ES.",
+      "palco": false
     }
   ]
 }
