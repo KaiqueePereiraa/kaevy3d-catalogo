@@ -15,6 +15,7 @@ import hashlib
 import html
 import json
 import sys
+from urllib.parse import quote
 from datetime import date
 from pathlib import Path
 
@@ -99,6 +100,10 @@ ICON = {
     "lupa": '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8v6M8 11h6"/></svg>',
     "cartao": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/></svg>',
     "play": '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',
+    "nome": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="12" r="3.5"/><path d="M11 12h10M17 12v3M20 12v2"/></svg>',
+    "marca": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9L12 3z"/><path d="M9.5 9v6M14.5 9l-5 3 5 3"/></svg>',
+    "festa": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18"/><path d="M4 5l2.5 6L9 5M10 5l2 6 2-6M15 5l2.5 6L20 5"/><path d="M8 16l-1 5M16 16l1 5M12 15v6"/></svg>',
+    "ideia": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>',
     "check": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
 }
 
@@ -167,9 +172,9 @@ def cabecalho(pre, eh_home=False):
     return f'''<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="cab">
   <div class="wrap in">
-    <a class="logo" href="{pre or './'}" aria-label="Kaevy3D, página inicial"><img src="{pre}img/logo.png" alt="Kaevy3D" width="900" height="268"></a>
+    <a class="logo" href="{pre or './'}" aria-label="Kaevy3D, página inicial"><img src="{pre}img/logo.svg" alt="Kaevy3D" width="372" height="100"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">{ICON["menu"]}</button>
-    <nav id="menu-principal" aria-label="Principal"><ul>{navs}<li><a href="{como}">Como funciona</a></li></ul></nav>
+    <nav id="menu-principal" aria-label="Principal"><ul>{navs}<li><a href="{'' if eh_home else pre}#personalizados">Personalizados</a></li><li class="so-largo"><a href="{como}">Como funciona</a></li></ul></nav>
     <div class="acoes-cab">{sacola}{contato}</div>
   </div>
 </header>'''
@@ -184,9 +189,9 @@ def rodape(pre, eh_home=False):
     return f'''<footer class="rod">
   <div class="wrap">
     <div class="grid">
-      <div><a class="marca-rod" href="{pre or './'}" aria-label="Kaevy3D, página inicial"><img src="{pre}img/logo.png" alt="Kaevy3D" width="900" height="268" loading="lazy"></a>
+      <div><a class="marca-rod" href="{pre or './'}" aria-label="Kaevy3D, página inicial"><img src="{pre}img/logo.svg" alt="Kaevy3D" width="372" height="100" loading="lazy"></a>
         <p>Peças criativas em 3D para colecionar, decorar e presentear.</p></div>
-      <div><h3>Navegação</h3><ul><li><a {todos}>Todos os produtos</a></li>{navs}<li><a href="{pre or './'}#como-comprar">Como comprar</a></li></ul></div>
+      <div><h3>Navegação</h3><ul><li><a {todos}>Todos os produtos</a></li>{navs}<li><a href="{'' if eh_home else (pre or './')}#personalizados">Personalizados</a></li><li><a href="{pre or './'}#como-comprar">Como comprar</a></li></ul></div>
       <div><h3>Atendimento</h3><ul><li><a href="{IG}" target="_blank" rel="noopener" data-contato="instagram" data-local="rodape">Instagram @{esc(CFG["instagram"])}</a></li>{whats}<li>{esc(LOCAL)} · somente retirada</li>{pag_li}</ul></div>
       <div><h3>Informações</h3><ul><li><a href="{pre}politicas/retirada/">Política de retirada</a></li><li><a href="{pre}politicas/trocas/">Trocas e devoluções</a></li><li><a href="{pre}politicas/privacidade/">Privacidade</a></li></ul></div>
     </div>
@@ -254,6 +259,40 @@ def pag_texto():
     obs = (CFG.get("pagamento_obs") or "").strip()
     base = (f"Pagamento via {' ou '.join(pag)}." if pag else "As condições de pagamento são confirmadas durante o atendimento.")
     return f"{base} {obs}".strip()
+
+
+def personalizados(pre):
+    """Seção de destaque de peças personalizadas. Fotos: config.json -> personalizados_fotos."""
+    tipos = [("nome", "Chaveiros com nome", "Para presentear, lembrancinhas e kits."),
+             ("marca", "Sua logo em 3D", "Chaveiros e brindes com a marca da sua empresa."),
+             ("festa", "Festas e eventos", "Nomes e painéis decorativos para a sua festa."),
+             ("ideia", "Sua ideia", "Conte o que você imagina e avaliamos juntos.")]
+    tipos_html = "".join(f'<li>{ICON[i]}<div><b>{esc(t)}</b><span>{esc(d)}</span></div></li>' for i, t, d in tipos)
+    selos = "".join(f"<li>{ICON['check']}<span>{esc(t)}</span></li>" for t in
+                    ("Sem pedido mínimo", "Você aprova a arte antes da produção", f"Retirada em {LOCAL}"))
+    msg = quote("Olá! Quero fazer uma peça personalizada.")
+    cta = (f'<a class="btn btn-pri" href="https://wa.me/{WHATS}?text={msg}" target="_blank" rel="noopener" data-contato="whatsapp" data-local="personalizados">Pedir um personalizado</a>'
+           if WHATS else f'<a class="btn btn-pri" href="{IG}" target="_blank" rel="noopener" data-contato="instagram" data-local="personalizados">Pedir pelo Instagram</a>')
+    fotos = [f for f in CFG.get("personalizados_fotos", []) if f.get("src")]
+    fotos_html = (f'<div class="perso-fotos n{min(len(fotos), 4)}">' + "".join(
+        f'<figure class="rv">{pic(pre, f["src"], f.get("alt", ""), "(min-width:900px) 25vw, 50vw")}'
+        + (f'<figcaption>{esc(f["legenda"])}</figcaption>' if f.get("legenda") else "") + '</figure>'
+        for f in fotos[:4]) + '</div>') if fotos else ""
+    return f'''<section class="sec perso" id="personalizados" aria-labelledby="t-perso">
+  <div class="wrap">
+    <div class="perso-box rv">
+      <div class="perso-txt">
+        <span class="olho">Personalizados</span>
+        <h2 id="t-perso">Do seu jeito: com seu nome, sua marca ou sua ideia.</h2>
+        <p>Criamos peças em 3D sob encomenda para presentear, divulgar a sua marca ou deixar a sua festa com a sua cara. Conte o que você imagina e a gente transforma em peça.</p>
+        <ul class="perso-selos">{selos}</ul>
+        <div class="cta-linha">{cta}</div>
+      </div>
+      <ul class="perso-tipos rv-grupo">{tipos_html}</ul>
+      {fotos_html}
+    </div>
+  </div>
+</section>'''
 
 
 def home():
@@ -362,6 +401,7 @@ def home():
 
     whats_hero = (f'<a class="btn btn-sec btn-hero-2" href="https://wa.me/{WHATS}" target="_blank" rel="noopener" data-contato="whatsapp" data-local="hero">Falar no WhatsApp</a>' if WHATS else "")
     whats_final = (f'<a class="btn btn-sec" href="https://wa.me/{WHATS}" target="_blank" rel="noopener" data-contato="whatsapp" data-local="final">Tirar dúvidas no WhatsApp</a>' if WHATS else "")
+    perso_html = personalizados(pre)
     corpo = f'''<section class="hero escuro" aria-labelledby="t-hero">
   <div class="wrap">
     <div class="texto">
@@ -396,6 +436,8 @@ def home():
     {eco_html}
   </div>
 </section>
+
+{perso_html}
 
 <section class="sec escuro reels-sec" id="producao" aria-labelledby="t-prod">
   <div class="wrap reels-wrap">

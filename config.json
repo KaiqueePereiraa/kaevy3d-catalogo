@@ -26,5 +26,7 @@
   "analytics_exigir_consentimento": true,
   "_analytics_exigir_consentimento": "true = mostra aviso e só carrega o GA4 se o visitante aceitar (recomendado pela LGPD).",
   "base_url": "https://kaiqueepereiraa.github.io/kaevy3d-catalogo/",
-  "base_path": "/kaevy3d-catalogo/"
+  "base_path": "/kaevy3d-catalogo/",
+  "_personalizados_fotos": "Fotos da seção Personalizados (home). Até 4. Cada uma: {\"src\": \"img/p/personalizados/01-nome\" (sem extensão; precisa de -600.jpg/.jpg/-600.webp/.webp), \"alt\": \"descrição\", \"legenda\": \"opcional\"}. Vazio = seção só com texto.",
+  "personalizados_fotos": []
 }

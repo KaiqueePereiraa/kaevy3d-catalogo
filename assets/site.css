@@ -536,3 +536,33 @@ dialog.zoom button{min-width:44px;min-height:44px;border-radius:12px;border:1px 
 .card .ft img[src*="00-capa"]{object-position:50% 40%}
 
 .gal .ilus{position:absolute;left:12px;bottom:12px;background:rgba(16,24,39,.8);color:#fff;font-size:12.5px;padding:6px 10px;border-radius:9px;pointer-events:none}
+
+/* Personalizados: cartão de destaque na cor da marca (#0B2D59). Fotos via config.json -> personalizados_fotos */
+.perso{padding-top:0}
+.perso-box{position:relative;display:grid;gap:var(--s5);padding:clamp(24px,5vw,56px);border-radius:var(--r-lg);background:radial-gradient(120% 140% at 100% 0%,#17437F 0%,#0B2D59 55%,#08213F 100%);color:#E6ECF5;overflow:hidden;box-shadow:0 30px 60px -36px rgba(11,45,89,.7)}
+.perso-box::before{content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,106,19,.26),transparent 70%);pointer-events:none}
+.perso-box>*{position:relative}
+@media (min-width:900px){.perso-box{grid-template-columns:1.05fr 1fr;align-items:center;column-gap:var(--s6)}}
+.perso-txt h2{color:#fff}
+.perso-txt p{margin:var(--s3) 0 0;color:#C9D3E3;font-size:clamp(15px,1.6vw,17px);max-width:52ch}
+.perso-selos{list-style:none;margin:var(--s4) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.perso-selos li{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:13.5px;line-height:1.2;color:#fff}
+.perso-selos svg{flex:none;width:16px;height:16px;color:#FF9A5C}
+.perso .cta-linha{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--s4)}
+.perso-tipos{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.perso-tipos li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:var(--r);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.perso-tipos svg{flex:none;width:40px;height:40px;padding:9px;border-radius:12px;background:var(--laranja);color:#fff}
+.perso-tipos b{display:block;font:700 15.5px/1.3 var(--fonte-t);color:#fff}
+.perso-tipos span{display:block;font-size:14px;line-height:1.45;color:#C9D3E3;margin-top:4px}
+@media (min-width:600px){.perso-tipos{grid-template-columns:1fr 1fr}.perso-tipos li{flex-direction:column;padding:18px}}
+.perso-fotos{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+.perso-fotos.n1{grid-template-columns:1fr}
+@media (min-width:900px){.perso-fotos{grid-column:1/-1;grid-template-columns:repeat(4,1fr)}.perso-fotos.n2{grid-template-columns:repeat(2,1fr)}.perso-fotos.n3{grid-template-columns:repeat(3,1fr)}}
+.perso-fotos figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;background:#08213F}
+.perso-fotos img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.perso-fotos figcaption{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(8,33,63,.84);color:#fff;font-size:13px}
+@media (max-width:599px){.perso .cta-linha .btn{width:100%}}
+/* menu do topo com 5 itens: não quebrar linha entre 900 e 1199 px */
+.cab nav a{white-space:nowrap}
+.cab .logo{flex:none}
+@media (min-width:900px) and (max-width:1199px){.cab nav .so-largo{display:none}.cab .in{gap:var(--s3)}.cab nav ul{gap:0}.cab nav a{padding:10px 7px;font-size:14px}.cab .contato{padding:0 12px}}
