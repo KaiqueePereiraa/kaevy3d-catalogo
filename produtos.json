@@ -695,6 +695,65 @@
       "disponibilidade": "a_confirmar",
       "seo_description": "Kit Turma do Chaves estilo crochê com os 8 bonecos de 12 cm impressos em 3D: Chaves, Chiquinha, Kiko, Seu Madruga, Dona Florinda, Professor Girafales, Seu Barriga e Dona Clotilde. Compra direta com a Kaevy3D e retirada combinada em Serra–ES.",
       "palco": false
+    },
+    {
+      "id": "caneca-garra-monster",
+      "nome": "Caneca Garra Monster",
+      "titulo": "Caneca Garra Monster — porta-lata 473 ml com alça (escolha as cores)",
+      "categoria": "utilidades",
+      "ordem": 1.8,
+      "destaque": true,
+      "ativo": true,
+      "preco_manual": 69.9,
+      "shopee": 88.9,
+      "img": "caneca-garra-monster.jpg",
+      "galeria": [
+        {
+          "src": "img/p/caneca-garra-monster/01-frente-verde",
+          "alt": "Caneca porta-lata em forma de garra preta segurando a lata, com unhas e logo M em verde neon, vista de frente"
+        },
+        {
+          "src": "img/p/caneca-garra-monster/02-frente-rosa",
+          "alt": "A mesma caneca garra preta com as unhas e o M em rosa, vista de frente"
+        },
+        {
+          "src": "img/p/caneca-garra-monster/03-lateral-verde",
+          "alt": "Lateral da caneca garra com a alça, dedos com textura de pele e unhas verdes"
+        },
+        {
+          "src": "img/p/caneca-garra-monster/04-lateral-rosa",
+          "alt": "Lateral da caneca garra com a alça e unhas rosa"
+        },
+        {
+          "src": "img/p/caneca-garra-monster/05-traseira-verde",
+          "alt": "Parte de trás da caneca garra, com a textura rochosa e a base em pedra"
+        },
+        {
+          "src": "img/p/caneca-garra-monster/06-traseira-rosa",
+          "alt": "Parte de trás da caneca garra na versão com unhas rosa"
+        },
+        {
+          "src": "img/p/caneca-garra-monster/07-quatro-angulos",
+          "alt": "Painel com a caneca garra em quatro ângulos, nas versões rosa e verde"
+        }
+      ],
+      "resumo": "15 cm · porta-lata com alça · cores à sua escolha",
+      "diferencial": "Uma garra de monstro segurando a sua lata.",
+      "headline": "Uma garra de monstro segurando o seu energético: porta-lata com alça para latas de 473 ml, nas cores que você escolher.",
+      "descricao": "Caneca porta-lata em forma de garra, impressa em 3D, para latas de energético de 473 ml. A mão com textura de pele envolve a lata, as cinco unhas e o M são feitos em cor separada e encaixados à mão, e a alça lateral deixa firme para segurar. Você escolhe as cores do corpo e das unhas/M (nas fotos: corpo preto com verde neon ou com rosa). Fica ótima na mesa do setup gamer, no escritório ou de presente. A lata não acompanha. Feita sob encomenda, fica pronta em até 5 dias. Imagens ilustrativas da peça: o acabamento real da impressão 3D pode variar um pouco.",
+      "caracteristicas": [
+        "Tamanho: aprox. 15 cm de altura × 11,5 cm × 11,6 cm (com a alça)",
+        "Para latas de 473 ml (a lata não acompanha)",
+        "Cores à sua escolha: corpo e unhas/M (combine pelo WhatsApp)",
+        "Unhas e M impressos em cor separada e encaixados à mão",
+        "Material: PLA, impresso em 3D",
+        "Feito sob encomenda: pronto em até 5 dias"
+      ],
+      "selos": [],
+      "variacoes": [],
+      "disponibilidade": "a_confirmar",
+      "seo_description": "Caneca porta-lata Garra Monster impressa em 3D, com alça, para latas de 473 ml, nas cores que você escolher. Compra direta com a Kaevy3D e retirada combinada em Serra–ES.",
+      "palco": false
     }
   ]
 }
