@@ -754,6 +754,33 @@
       "disponibilidade": "a_confirmar",
       "seo_description": "Caneca porta-lata Garra Monster impressa em 3D, com alça, para latas de 473 ml, nas cores que você escolher. Compra direta com a Kaevy3D e retirada combinada em Serra–ES.",
       "palco": false
+    },
+    {
+      "id": "dick-vigarista-muttley-diorama",
+      "nome": "Diorama Dick Vigarista e Muttley",
+      "titulo": "Diorama Dick Vigarista e Muttley — 30 cm",
+      "categoria": "colecionaveis",
+      "ordem": 1.51,
+      "destaque": true,
+      "ativo": false,
+      "_pendente": "Desligado até ter fotos reais da peça impressa (galeria vazia). Preço = opção B do Kaique em 16/12/2026: site 299,90 / FB 299 / ML 379,90 / Shopee 379,90. Ao ligar: fotos em img/p/dick-vigarista-muttley-diorama/, campo img, conferir descrição contra a peça e pôr 'shopee' só depois de anunciado.",
+      "preco_manual": 299.9,
+      "img": "",
+      "galeria": [],
+      "resumo": "30 cm · 724 g · cada cor é uma peça, sem pintura",
+      "diferencial": "Dick Vigarista e Muttley num diorama de 30 cm.",
+      "headline": "A dupla mais trapaceira da Corrida Maluca num diorama de 30 cm, com base, dinamites e detonador.",
+      "descricao": "Dick Vigarista e Muttley montados sobre uma base de terra, com as dinamites e o detonador. São 30 cm de altura e 724 g de peça. Cada cor é uma peça impressa separada e encaixada, então as cores não descascam nem borram como tinta. Produzido em impressão 3D e montado à mão.",
+      "caracteristicas": [
+        "Tamanho: 30 cm de altura, base de 22 × 22 cm",
+        "Peso: 724 g",
+        "Acabamento: cada cor é uma peça separada, sem pintura",
+        "Material: PLA, impresso em 3D e montado à mão"
+      ],
+      "selos": [],
+      "variacoes": [],
+      "disponibilidade": "a_confirmar",
+      "seo_description": "Diorama do Dick Vigarista e do Muttley, da Corrida Maluca, com 30 cm, impresso em 3D com cada cor numa peça separada. Compra direta com a Kaevy3D e retirada combinada em Serra–ES."
     }
   ]
 }
