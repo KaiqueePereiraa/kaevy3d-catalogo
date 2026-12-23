@@ -781,6 +781,65 @@
       "variacoes": [],
       "disponibilidade": "a_confirmar",
       "seo_description": "Diorama do Dick Vigarista e do Muttley, da Corrida Maluca, com 30 cm, impresso em 3D com cada cor numa peça separada. Compra direta com a Kaevy3D e retirada combinada em Serra–ES."
+    },
+    {
+      "id": "jesus-cadeira-de-balanco",
+      "nome": "Jesus na cadeira de balanço",
+      "titulo": "Jesus na cadeira de balanço — 13 cm",
+      "categoria": "fe",
+      "ordem": 1.4,
+      "destaque": true,
+      "ativo": true,
+      "preco_manual": 69.9,
+      "img": "jesus-cadeira-de-balanco.jpg",
+      "galeria": [
+        {
+          "src": "img/p/jesus-cadeira-de-balanco/01-frente",
+          "alt": "Jesus de túnica branca e faixa vermelha sentado numa cadeira de balanço marrom, visto de frente"
+        },
+        {
+          "src": "img/p/jesus-cadeira-de-balanco/02-lado-esquerdo",
+          "alt": "Jesus na cadeira de balanço visto de lado, com o arco que faz a cadeira balançar"
+        },
+        {
+          "src": "img/p/jesus-cadeira-de-balanco/03-lado-direito",
+          "alt": "O outro lado da peça, com o braço e o encosto da cadeira de balanço"
+        },
+        {
+          "src": "img/p/jesus-cadeira-de-balanco/04-na-mao",
+          "alt": "Jesus na cadeira de balanço segurado na mão, mostrando o tamanho de cerca de 13 cm"
+        },
+        {
+          "src": "img/p/jesus-cadeira-de-balanco/05-costas",
+          "alt": "Costas da cadeira de balanço com encosto de ripas, segurada na mão"
+        },
+        {
+          "src": "img/p/jesus-cadeira-de-balanco/06-fundo-branco",
+          "alt": "Jesus na cadeira de balanço em fundo branco"
+        }
+      ],
+      "resumo": "13 cm · a cadeira balança de verdade",
+      "diferencial": "\"Senta aqui. Vamos conversar?\"",
+      "headline": "Um cantinho de paz para a sua casa: Jesus sentado na cadeira de balanço, e ela balança de verdade.",
+      "descricao": "Jesus sentado numa cadeira de balanço, com um sorriso no rosto, como quem espera você para uma conversa. É só dar um toque e a cadeira balança. Cada parte é impressa em 3D na própria cor, sem pintura, e montada à mão. Fica bem na estante, na mesa de trabalho, na cabeceira ou no cantinho de oração, e é um presente cheio de carinho para a mãe, a avó, os padrinhos ou o catequista.",
+      "caracteristicas": [
+        "Tamanho: aprox. 13 cm de altura × 7,5 cm de largura × 11 cm de profundidade (com a cadeira)",
+        "A cadeira balança de verdade",
+        "Cores: cada parte impressa na própria cor, sem pintura",
+        "Material: PLA, impresso em 3D e montado à mão",
+        "Jesus já vai colado na cadeira",
+        "Peça decorativa, não é brinquedo"
+      ],
+      "selos": [],
+      "variacoes": [],
+      "disponibilidade": "a_confirmar",
+      "seo_description": "Jesus na cadeira de balanço impresso em 3D, 13 cm: a cadeira balança de verdade. Decoração cristã e presente, com compra direta na Kaevy3D e retirada combinada em Serra–ES.",
+      "video": {
+        "src": "img/p/jesus-cadeira-de-balanco/video.mp4",
+        "poster": "img/p/jesus-cadeira-de-balanco/video-poster.jpg",
+        "alt": "Vídeo do Jesus na cadeira de balanço impresso em 3D, com a cadeira balançando"
+      },
+      "palco": false
     }
   ]
 }
