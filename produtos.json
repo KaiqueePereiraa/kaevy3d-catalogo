@@ -78,7 +78,11 @@
         "src": "img/p/goku-ssj4/video.mp4",
         "poster": "img/p/goku-ssj4/video-poster.jpg"
       },
-      "palco": 1
+      "palco": 1,
+      "nome_curto": "Goku",
+      "altura_cm": 25,
+      "shopee_url": "https://shopee.com.br/product/328641179/58222096487",
+      "ml_url": "https://produto.mercadolivre.com.br/MLB-7941406770"
     },
     {
       "id": "muttley-15cm",
@@ -121,7 +125,11 @@
         "src": "img/p/muttley-15cm/video.mp4",
         "poster": "img/p/muttley-15cm/video-poster.jpg",
         "alt": "Vídeo do Muttley impresso em 3D, com detalhes de perto"
-      }
+      },
+      "nome_curto": "Muttley",
+      "altura_cm": 15,
+      "shopee_url": "https://shopee.com.br/product/328641179/58222328691",
+      "ml_url": "https://produto.mercadolivre.com.br/MLB-5516513107"
     },
     {
       "id": "harry-potter-croche",
@@ -168,7 +176,12 @@
       "variacoes": [],
       "disponibilidade": "a_confirmar",
       "seo_description": "Harry Potter de 12 cm com textura de crochê feita em impressão 3D. Compra direta com a Kaevy3D e retirada combinada em Serra–ES.",
-      "diferencial": "Textura inspirada no crochê."
+      "diferencial": "Textura inspirada no crochê.",
+      "nome_curto": "Harry Potter",
+      "altura_cm": 12,
+      "shopee_url": "https://shopee.com.br/product/328641179/58272005580",
+      "ml_url": "https://produto.mercadolivre.com.br/MLB-7916554832",
+      "nome_regua": "Harry"
     },
     {
       "id": "presepio-minimalista",
@@ -219,7 +232,12 @@
       "variacoes": [],
       "disponibilidade": "a_confirmar",
       "seo_description": "Presépio minimalista branco impresso em 3D, 17 cm de largura, com Sagrada Família, Reis Magos e estrela. Retirada combinada em Serra–ES.",
-      "diferencial": "Decoração minimalista de Natal."
+      "diferencial": "Decoração minimalista de Natal.",
+      "nome_curto": "Presépio",
+      "altura_cm": 13,
+      "shopee_url": "https://shopee.com.br/product/328641179/58271638626",
+      "ml_url": "https://produto.mercadolivre.com.br/MLB-7908000560",
+      "tamanho_card": "17 × 13 cm"
     },
     {
       "id": "kit-ele-vive",
@@ -263,7 +281,13 @@
       "variacoes": [],
       "disponibilidade": "a_confirmar",
       "seo_description": "Kit Ele Vive impresso em 3D: sepulcro vazio, pedra Ele vive e mini Jesus. Decoração cristã com retirada combinada em Serra–ES.",
-      "diferencial": "Uma peça que representa a fé."
+      "diferencial": "Uma peça que representa a fé.",
+      "nome_curto": "Kit Ele Vive",
+      "altura_cm": 9,
+      "shopee_url": "https://shopee.com.br/product/328641179/58221806541",
+      "tamanho_card": "11 × 9 cm",
+      "regua_cm": 10.4,
+      "regua_rotulo": "11 × 9 cm"
     },
     {
       "id": "torre-dragao",
@@ -311,7 +335,13 @@
       "variacoes": [],
       "disponibilidade": "a_confirmar",
       "seo_description": "Torre do Dragão: porta-chaves de parede impresso em 3D em que o dragão aparece ao pendurar a chave. Retirada combinada em Serra–ES.",
-      "diferencial": "Porta-chaves criativo de parede."
+      "diferencial": "Porta-chaves criativo de parede.",
+      "nome_curto": "Torre do Dragão",
+      "altura_cm": 9,
+      "shopee_url": "https://shopee.com.br/product/328641179/58271816457",
+      "ml_url": "https://produto.mercadolivre.com.br/MLB-5483196037",
+      "tamanho_card": "7 × 9 cm",
+      "card_foto": 2
     },
     {
       "id": "banguela-chaveiro",
@@ -358,7 +388,11 @@
       "disponibilidade": "a_confirmar",
       "seo_description": "Chaveiro Dragão articulado impresso em 3D, com cabeça, patas e cauda móveis. Compra direta com retirada combinada em Serra–ES.",
       "diferencial": "Modelo com partes articuladas.",
-      "palco": false
+      "palco": false,
+      "nome_curto": "Chaveiro Dragão",
+      "shopee_url": "https://shopee.com.br/product/328641179/58272014572",
+      "ml_url": "https://produto.mercadolivre.com.br/MLB-7917388530",
+      "tamanho_card": "9 cm de comprimento"
     },
     {
       "id": "naruto-uzumaki",
@@ -404,7 +438,13 @@
       "variacoes": [],
       "disponibilidade": "a_confirmar",
       "seo_description": "Naruto Uzumaki com Rasengan e manto de chakra, 30 cm e 938 g, impresso em 3D. Compra direta com a Kaevy3D e retirada combinada em Serra–ES.",
-      "palco": 2
+      "palco": 2,
+      "nome_curto": "Naruto",
+      "altura_cm": 30,
+      "shopee_url": "https://shopee.com.br/product/328641179/58222524275",
+      "ml_url": "https://produto.mercadolivre.com.br/MLB-7960616036",
+      "vitrine_grande": 2,
+      "card_recorte": true
     },
     {
       "id": "crash-bandicoot",
@@ -449,7 +489,11 @@
       "variacoes": [],
       "disponibilidade": "a_confirmar",
       "seo_description": "Boneco Crash Bandicoot low poly estilo PS1, 23 cm, impresso em 3D em 7 cores. Compra direta com a Kaevy3D e retirada combinada em Serra–ES.",
-      "palco": 3
+      "palco": 3,
+      "nome_curto": "Crash",
+      "altura_cm": 23,
+      "shopee_url": "https://shopee.com.br/product/328641179/58272950234",
+      "ml_url": "https://produto.mercadolivre.com.br/MLB-7985914922"
     },
     {
       "id": "macca-jacare",
@@ -495,7 +539,11 @@
       "variacoes": [],
       "disponibilidade": "a_confirmar",
       "seo_description": "Boneco do jacaré Macca de Vice City, 18 cm, impresso em 3D em 8 cores com base preta. Compra direta com a Kaevy3D e retirada combinada em Serra–ES.",
-      "palco": false
+      "palco": false,
+      "nome_curto": "Macca",
+      "altura_cm": 18,
+      "shopee_url": "https://shopee.com.br/product/328641179/58223615886",
+      "ml_url": "https://produto.mercadolivre.com.br/MLB-5589880627"
     },
     {
       "id": "homem-de-ferro",
@@ -541,7 +589,10 @@
       "disponibilidade": "a_confirmar",
       "seo_description": "Estátua do Homem de Ferro clássico dos quadrinhos, 20 cm com base de fumaça, impressa em 3D em 5 cores. Compra direta com a Kaevy3D e retirada combinada em Serra–ES.",
       "palco": false,
-      "shopee": 129.9
+      "shopee": 129.9,
+      "nome_curto": "Homem de Ferro",
+      "altura_cm": 20,
+      "shopee_url": "https://shopee.com.br/product/328641179/58274008980"
     },
     {
       "id": "turma-do-chaves-croche",
@@ -625,7 +676,16 @@
       ],
       "disponibilidade": "a_confirmar",
       "seo_description": "Bonecos da Turma do Chaves estilo crochê, 12 cm, impressos em 3D: Chaves, Chiquinha, Kiko, Seu Madruga, Dona Florinda, Professor Girafales, Seu Barriga e Dona Clotilde. Compra direta com a Kaevy3D e retirada combinada em Serra–ES.",
-      "palco": false
+      "palco": false,
+      "nome_curto": "Turma do Chaves",
+      "altura_cm": 12,
+      "shopee_url": "https://shopee.com.br/product/328641179/58275547678",
+      "ml_url": "https://produto.mercadolivre.com.br/MLB-5705497095",
+      "shopee": 90.9,
+      "nota_fotos": "A Dona Clotilde ainda não tem foto aqui.",
+      "vitrine_grande": 3,
+      "tamanho_card": "12 cm, 8 personagens",
+      "nome_regua": "Chaves"
     },
     {
       "id": "kit-turma-do-chaves-croche",
@@ -694,7 +754,11 @@
       "variacoes": [],
       "disponibilidade": "a_confirmar",
       "seo_description": "Kit Turma do Chaves estilo crochê com os 8 bonecos de 12 cm impressos em 3D: Chaves, Chiquinha, Kiko, Seu Madruga, Dona Florinda, Professor Girafales, Seu Barriga e Dona Clotilde. Compra direta com a Kaevy3D e retirada combinada em Serra–ES.",
-      "palco": false
+      "palco": false,
+      "nome_curto": "Kit do Chaves",
+      "altura_cm": 12,
+      "nota_fotos": "As fotos mostram 7 bonecos. O kit vai com 8: a Dona Clotilde entra junto.",
+      "tamanho_card": "8 bonecos de 12 cm"
     },
     {
       "id": "caneca-garra-monster",
@@ -753,7 +817,12 @@
       "variacoes": [],
       "disponibilidade": "a_confirmar",
       "seo_description": "Caneca porta-lata Garra Monster impressa em 3D, com alça, para latas de 473 ml, nas cores que você escolher. Compra direta com a Kaevy3D e retirada combinada em Serra–ES.",
-      "palco": false
+      "palco": false,
+      "nome_curto": "Garra Monster",
+      "altura_cm": 15,
+      "shopee_url": "https://shopee.com.br/product/328641179/22495405234",
+      "ml_url": "https://produto.mercadolivre.com.br/MLB-5711129889",
+      "tamanho_card": "15 cm, para lata de 473 ml"
     },
     {
       "id": "dick-vigarista-muttley-diorama",
@@ -780,7 +849,9 @@
       "selos": [],
       "variacoes": [],
       "disponibilidade": "a_confirmar",
-      "seo_description": "Diorama do Dick Vigarista e do Muttley, da Corrida Maluca, com 30 cm, impresso em 3D com cada cor numa peça separada. Compra direta com a Kaevy3D e retirada combinada em Serra–ES."
+      "seo_description": "Diorama do Dick Vigarista e do Muttley, da Corrida Maluca, com 30 cm, impresso em 3D com cada cor numa peça separada. Compra direta com a Kaevy3D e retirada combinada em Serra–ES.",
+      "nome_curto": "Dick e Muttley",
+      "altura_cm": 30
     },
     {
       "id": "jesus-cadeira-de-balanco",
@@ -840,7 +911,13 @@
         "poster": "img/p/jesus-cadeira-de-balanco/video-poster.jpg",
         "alt": "Vídeo do Jesus na cadeira de balanço impresso em 3D, com a cadeira balançando"
       },
-      "palco": false
+      "palco": false,
+      "nome_curto": "Jesus na cadeira",
+      "altura_cm": 13,
+      "shopee_url": "https://shopee.com.br/product/328641179/58226193961",
+      "ml_url": "https://produto.mercadolivre.com.br/MLB-5761734655",
+      "vitrine_grande": 1,
+      "nome_regua": "Jesus"
     }
   ]
 }

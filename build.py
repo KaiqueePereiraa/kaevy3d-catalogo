@@ -89,23 +89,42 @@ def brl(v):
 
 
 # ---------------------------------------------------------------- peças de HTML
+def _svg(d, extra=""):
+    return f'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"{extra}>{d}</svg>'
+
+
 ICON = {
-    "foto": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>',
-    "camadas": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>',
-    "tag": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
-    "pin": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
-    "info": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
-    "sacola": '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',
-    "menu": '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
-    "lupa": '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8v6M8 11h6"/></svg>',
-    "cartao": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/></svg>',
+    "sacola": _svg('<path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/>'),
+    "menu": _svg('<path d="M4 7h16M4 12h16M4 17h16"/>'),
+    "lupa": _svg('<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8v6M8 11h6"/>'),
+    "mais": _svg('<path d="M12 5v14M5 12h14"/>'),
+    "ant": _svg('<path d="M15 5l-7 7 7 7"/>'),
+    "prox": _svg('<path d="M9 5l7 7-7 7"/>'),
+    "fechar": _svg('<path d="M6 6l12 12M18 6L6 18"/>'),
+    "fora": _svg('<path d="M8 16L17 7M9 7h8v8"/>'),
     "play": '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',
-    "nome": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="12" r="3.5"/><path d="M11 12h10M17 12v3M20 12v2"/></svg>',
-    "marca": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9L12 3z"/><path d="M9.5 9v6M14.5 9l-5 3 5 3"/></svg>',
-    "festa": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18"/><path d="M4 5l2.5 6L9 5M10 5l2 6 2-6M15 5l2.5 6L20 5"/><path d="M8 16l-1 5M16 16l1 5M12 15v6"/></svg>',
-    "ideia": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>',
-    "check": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
 }
+CANAIS = bool(CFG.get("mostrar_marketplaces"))
+
+
+def _medida_webp(f):
+    """Largura e altura de um WebP com transparência (cabeçalho VP8X), sem depender de biblioteca de imagem."""
+    d = f.read_bytes()[:30]
+    if d[12:16] != b"VP8X":
+        raise SystemExit(f"{f}: o recorte da régua precisa ser WebP com transparência")
+    return 1 + int.from_bytes(d[24:27], "little"), 1 + int.from_bytes(d[27:30], "little")
+
+
+MEDIDAS = {f.stem: _medida_webp(f) for f in (RAIZ / "img/escala").glob("*.webp")}
+
+
+def curto(p):
+    return p.get("nome_curto") or p["nome"]
+
+
+def tamanho(p):
+    """Medida curta do card: "tamanho_card" quando existe, senão a altura."""
+    return p.get("tamanho_card") or (f'{p["altura_cm"]} cm de altura' if p.get("altura_cm") else "")
 
 
 def pic(pre, base, alt, sizes, w=1200, h=1200, eager=False):
@@ -128,9 +147,7 @@ def dados_json(pre):
 
 def head(pre, titulo, desc, url, og_img, ld=None, preload=""):
     # GA4 não é carregado aqui: o site.js só carrega o gtag depois do consentimento do visitante (ver README).
-    ga = preload
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
-    v = HOJE.replace("/", "")
     return f'''<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -139,7 +156,7 @@ def head(pre, titulo, desc, url, og_img, ld=None, preload=""):
 <title>{esc(titulo)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#101827">
+<meta name="theme-color" content="#C4D9F5">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Kaevy3D">
@@ -152,9 +169,9 @@ def head(pre, titulo, desc, url, og_img, ld=None, preload=""):
 <link rel="apple-touch-icon" href="{pre}img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/site.css?v={VER['site.css']}">
-{lds}{ga}
+{lds}{preload}
 </head>'''
 
 
@@ -162,43 +179,57 @@ def link_cat(pre, cat, eh_home):
     return f'href="#vitrine" data-ir-cat="{cat}"' if eh_home else f'href="{pre}?cat={cat}#vitrine"'
 
 
+def wa(texto=""):
+    return f"https://wa.me/{WHATS}" + (f"?text={quote(texto)}" if texto else "")
+
+
+def botao_contato(rotulo, local, classe="btn btn-pri", texto=""):
+    """Botão de conversa: WhatsApp quando existe número, senão Instagram."""
+    if WHATS:
+        return f'<a class="{classe}" href="{wa(texto)}" target="_blank" rel="noopener" data-contato="whatsapp" data-local="{local}">{esc(rotulo)}</a>'
+    return f'<a class="{classe}" href="{IG}" target="_blank" rel="noopener" data-contato="instagram" data-local="{local}">{esc(rotulo)}</a>'
+
+
 def cabecalho(pre, eh_home=False):
-    navs = "".join(f'<li><a {link_cat(pre, k, eh_home)}>{esc(v["nome"])}</a></li>' for k, v in CATS.items())
-    como = "#como-comprar" if eh_home else f"{pre}#como-comprar"
-    sacola = (f'<button class="sacola-btn" type="button" aria-label="Abrir sacola">{ICON["sacola"]}<span class="n"></span></button>'
-              if WHATS else "")
-    contato = (f'<a class="btn btn-pri contato" href="https://wa.me/{WHATS}" target="_blank" rel="noopener" data-contato="whatsapp" data-local="cabecalho">WhatsApp</a>'
-               if WHATS else f'<a class="btn btn-sec contato" href="{IG}" target="_blank" rel="noopener" data-contato="instagram" data-local="cabecalho">@{esc(CFG["instagram"])}</a>')
+    base = "" if eh_home else (pre or "./")
+    todos = 'href="#vitrine" data-ir-cat="todos"' if eh_home else f'href="{pre}#vitrine"'
+    itens = (f'<li><a {todos}>Peças</a></li><li><a href="{base}#personalizados">Personalizados</a></li>'
+             f'<li><a href="{base}#como-comprar">Como comprar</a></li>')
+    sacola = (f'<button class="ic-btn sacola-btn" type="button" aria-label="Abrir sacola">{ICON["sacola"]}<span class="n"></span></button>' if WHATS else "")
+    rot = "WhatsApp" if WHATS else "@" + CFG["instagram"]
+    contato = botao_contato(rot, "cabecalho", "btn btn-sec contato")
+    itens += f'<li class="so-cel">{botao_contato(rot, "menu", "")}</li>'
     return f'''<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="cab">
   <div class="wrap in">
     <a class="logo" href="{pre or './'}" aria-label="Kaevy3D, página inicial"><img src="{pre}img/logo.svg" alt="Kaevy3D" width="372" height="100"></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">{ICON["menu"]}</button>
-    <nav id="menu-principal" aria-label="Principal"><ul>{navs}<li><a href="{'' if eh_home else pre}#personalizados">Personalizados</a></li><li class="so-largo"><a href="{como}">Como funciona</a></li></ul></nav>
-    <div class="acoes-cab">{sacola}{contato}</div>
+    <nav id="menu-principal" aria-label="Principal"><ul>{itens}</ul></nav>
+    <div class="acoes-cab">{contato}{sacola}
+      <button class="ic-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">{ICON["menu"]}</button></div>
   </div>
 </header>'''
 
 
 def rodape(pre, eh_home=False):
     navs = "".join(f'<li><a {link_cat(pre, k, eh_home)}>{esc(v["nome"])}</a></li>' for k, v in CATS.items())
+    base = "" if eh_home else (pre or "./")
     todos = 'href="#vitrine" data-ir-cat="todos"' if eh_home else f'href="{pre}#vitrine"'
-    whats = f'<li><a href="https://wa.me/{WHATS}" target="_blank" rel="noopener" data-contato="whatsapp" data-local="rodape">WhatsApp</a></li>' if WHATS else ""
-    pag = ", ".join(CFG.get("pagamentos_confirmados") or [])
-    pag_li = (f'<li>Pagamento: {esc(pag)}' + (f' · {esc(CFG["pagamento_obs"])}' if CFG.get("pagamento_obs") else "") + '</li>') if pag else ""
+    whats = f'<li><a href="{wa()}" target="_blank" rel="noopener" data-contato="whatsapp" data-local="rodape">WhatsApp</a></li>' if WHATS else ""
+    loja = (f'<li><a href="{CFG["shopee_loja"]}" target="_blank" rel="noopener">Loja na Shopee</a></li>' if CANAIS and CFG.get("shopee_loja") else "")
     return f'''<footer class="rod">
   <div class="wrap">
-    <div class="grid">
-      <div><a class="marca-rod" href="{pre or './'}" aria-label="Kaevy3D, página inicial"><img src="{pre}img/logo.svg" alt="Kaevy3D" width="372" height="100" loading="lazy"></a>
-        <p>Peças criativas em 3D para colecionar, decorar e presentear.</p></div>
-      <div><h3>Navegação</h3><ul><li><a {todos}>Todos os produtos</a></li>{navs}<li><a href="{'' if eh_home else (pre or './')}#personalizados">Personalizados</a></li><li><a href="{pre or './'}#como-comprar">Como comprar</a></li></ul></div>
-      <div><h3>Atendimento</h3><ul><li><a href="{IG}" target="_blank" rel="noopener" data-contato="instagram" data-local="rodape">Instagram @{esc(CFG["instagram"])}</a></li>{whats}<li>{esc(LOCAL)} · somente retirada</li>{pag_li}</ul></div>
-      <div><h3>Informações</h3><ul><li><a href="{pre}politicas/retirada/">Política de retirada</a></li><li><a href="{pre}politicas/trocas/">Trocas e devoluções</a></li><li><a href="{pre}politicas/privacidade/">Privacidade</a></li></ul></div>
+    <div class="rod-topo">
+      <a class="marca-rod" href="{pre or './'}" aria-label="Kaevy3D, página inicial"><img src="{pre}img/logo-branco.svg" alt="Kaevy3D" width="372" height="100" loading="lazy"></a>
+      <div class="rod-cols">
+        <div><h2>Peças</h2><ul><li><a {todos}>Todas</a></li>{navs}<li><a href="{base}#personalizados">Personalizados</a></li></ul></div>
+        <div><h2>Atendimento</h2><ul>{whats}<li><a href="{IG}" target="_blank" rel="noopener" data-contato="instagram" data-local="rodape">Instagram @{esc(CFG["instagram"])}</a></li>{loja}<li>{esc(LOCAL)}</li></ul></div>
+        <div><h2>Informações</h2><ul><li><a href="{pre}politicas/retirada/">Política de retirada</a></li><li><a href="{pre}politicas/trocas/">Trocas e devoluções</a></li><li><a href="{pre}politicas/privacidade/">Privacidade</a></li></ul></div>
+      </div>
     </div>
     <div class="legal">
-      <span>Peças decorativas produzidas por impressão 3D em PLA. Pequenas linhas de camada e variações de acabamento são características possíveis desse processo. Não são brinquedos.</span>
-      <span>Produtos independentes, sem vínculo com os detentores das marcas e personagens representados.</span>
-      <span>© {date.today().year} Kaevy3D · {esc(LOCAL)}</span>
+      <p>Peças decorativas produzidas por impressão 3D em PLA. Pequenas linhas de camada e variações de acabamento são características possíveis desse processo. Não são brinquedos.</p>
+      <p>Produtos independentes, sem vínculo com os detentores das marcas e personagens representados.</p>
+      <p>© {date.today().year} Kaevy3D, {esc(LOCAL)}</p>
     </div>
   </div>
 </footer>'''
@@ -209,17 +240,17 @@ def sacola_html():
         return ""
     return f'''<div class="veu" hidden></div>
 <aside class="sacola" aria-label="Sacola" aria-live="polite">
-  <header><b style="font-size:18px">Sua sacola</b><button type="button" class="btn btn-sec fechar-sacola" style="min-height:40px">Fechar</button></header>
+  <header><b>Sua sacola</b><button type="button" class="ic-btn fechar-sacola" aria-label="Fechar sacola">{ICON["fechar"]}</button></header>
   <div class="itens"></div>
-  <footer><div class="total" style="margin:0;border:0;padding:0"><span>Total estimado</span><b data-sacola-total>R$ 0,00</b></div>
-    <p class="mudo" style="margin:0;font-size:14px">Retirada em {esc(LOCAL)}, sem entrega. Disponibilidade e pagamento confirmados na conversa.</p>
+  <footer><div class="total"><span>Total estimado</span><b data-sacola-total>R$ 0,00</b></div>
+    <p class="mudo">Retirada em {esc(LOCAL)}, sem entrega. Disponibilidade e pagamento confirmados na conversa.</p>
     <a class="btn btn-pri btn-bloco" data-sacola-enviar data-contato="whatsapp" href="#" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a></footer>
 </aside>'''
 
 
-def pagina(pre, titulo, desc, url, og, corpo, eh_home=False, ld=None, extra_json="", preload=""):
+def pagina(pre, titulo, desc, url, og, corpo, eh_home=False, ld=None, extra_json="", preload="", classe=""):
     return f'''{head(pre, titulo, desc, url, og, ld, preload)}
-<body>
+<body class="{'inicio' if eh_home else classe}">
 {cabecalho(pre, eh_home)}
 <main id="conteudo">
 {corpo}
@@ -234,22 +265,60 @@ def pagina(pre, titulo, desc, url, og, corpo, eh_home=False, ld=None, extra_json
 '''
 
 
-def card(p, pre):
-    """Hierarquia: foto > nome > diferencial > preço > economia (secundária) > Ver detalhes."""
-    g = p["galeria"][0]
-    url = f"{pre}produto/{p['id']}/"
-    de = f'<span class="de">Na Shopee <s>{brl(p["shopee"])}</s></span>' if p["eco"] else ""
-    sizes = "(min-width:1100px) 290px, (min-width:760px) 31vw, 47vw"
-    g2 = p["galeria"][1] if len(p["galeria"]) > 1 else None
-    alt2 = f'<span class="ft2">{pic(pre, g2["src"], "", sizes)}</span>' if g2 else ""
-    return f'''<article class="card rv{' tem-2' if g2 else ''}" data-cat="{p["categoria"]}">
-  <a class="ft" href="{url}" data-select="{p["id"]}" tabindex="-1" aria-hidden="true">{pic(pre, g["src"], g["alt"], sizes)}{alt2}</a>
-  <div class="cp">
-    <h3><a href="{url}" data-select="{p["id"]}">{esc(p["nome"])}</a></h3>
-    <p class="fr">{esc(p.get("diferencial") or p.get("resumo") or p["headline"])}</p>
-    <div class="preco"><span class="v">{brl(p["preco"])}</span>{de}</div>
-    <a class="btn btn-card" href="{url}" data-select="{p["id"]}" aria-label="Ver detalhes de {esc(p["nome"])}">Ver detalhes</a>
+# ---------------------------------------------------------------- régua: peças na mesma escala
+def na_regua(p):
+    return bool(p.get("altura_cm")) and p["id"] in MEDIDAS
+
+
+def regua(pre, prods, atual=None, anima=False):
+    """Peças lado a lado, na mesma escala. A largura de cada uma sai da altura real (altura_cm) e do recorte."""
+    # regua_cm: altura do que aparece no recorte, quando a medida anunciada é de outra parte (ex.: sepulcro sem a cruz)
+    alt = lambda p: p.get("regua_cm") or p["altura_cm"]
+    prods = sorted(prods, key=alt)
+    razao = lambda p: MEDIDAS[p["id"]][0] / MEDIDAS[p["id"]][1]
+    soma = sum(alt(p) * razao(p) for p in prods)
+    topo = int(max(alt(p) for p in prods))
+    itens = ""
+    for i, p in enumerate(prods):
+        w, h = MEDIDAS[p["id"]]
+        eh = p["id"] == atual
+        dentro = (f'<span class="fig"><img src="{pre}img/escala/{p["id"]}.webp" alt="" width="{w}" height="{h}" decoding="async"></span>'
+                  f'<span class="rot"><b>{esc(p.get("nome_regua") or curto(p))}</b><span>{p.get("regua_rotulo") or str(p["altura_cm"]) + " cm"}</span><span class="rs">{brl(p["preco"])}</span></span>')
+        estilo = f'--cm:{alt(p)};--r:{razao(p):.3f};--i:{i}'
+        itens += (f'<li class="peca atual" style="{estilo}"><span class="alvo" aria-current="true">{dentro}</span></li>' if eh else
+                  f'<li class="peca" style="{estilo}"><a class="alvo" href="{pre}produto/{p["id"]}/" data-select="{p["id"]}">{dentro}</a></li>')
+    marcas = "".join(f'<i style="--n:{n}"><em>{n} cm</em></i>' for n in range(10, topo + 1, 10))
+    return f'''<div class="escala{' anima' if anima else ''}{' tem-atual' if atual else ''}" style="--soma:{soma:.1f};--qtd:{len(prods)};--topo:{topo}">
+  <div class="escala-in">
+    <div class="marcas" aria-hidden="true">{marcas}</div>
+    <div class="rolagem" tabindex="0" role="group" aria-label="Peças na mesma escala, da menor para a maior"><ul>{itens}</ul></div>
   </div>
+</div>'''
+
+
+# ---------------------------------------------------------------- card da vitrine
+def card(p, pre, grande=False):
+    url = f"{pre}produto/{p['id']}/"
+    sizes = "(min-width:900px) 50vw, 100vw" if grande else "(min-width:900px) 25vw, 50vw"
+    if p.get("card_recorte"):      # peça recortada sobre cor chapada, para fotos que não preenchem o quadro
+        r = f'{pre}img/recortes/{p["id"]}'
+        foto = f'<picture class="rec"><source type="image/webp" srcset="{r}-500.webp 500w, {r}.webp 1000w" sizes="{sizes}"><img src="{r}-500.png" alt="{esc(p["galeria"][0]["alt"])}" loading="lazy" decoding="async"></picture>'
+        foto2 = ""
+    else:
+        k = p.get("card_foto", 0)
+        g = p["galeria"][k]
+        g2 = p["galeria"][1 if k == 0 else 0] if len(p["galeria"]) > 1 else None
+        foto = pic(pre, g["src"], g["alt"], sizes)
+        foto2 = f'<span class="ft2">{pic(pre, g2["src"], "", sizes)}</span>' if g2 else ""
+    de = f'<span class="de"><s>{brl(p["shopee"])}</s> na Shopee</span>' if p["eco"] else ""
+    tem_op = any(v.get("opcoes") for v in p.get("variacoes") or [])
+    rapido = (f'<button class="ic-btn rapido" type="button" data-add-rapido="{p["id"]}" aria-label="Colocar {esc(p["nome"])} na sacola">{ICON["mais"]}</button>'
+              if WHATS and not tem_op and p.get("disponibilidade") != "indisponivel" else "")
+    return f'''<article class="card{' grande' if grande else ''}" data-cat="{p["categoria"]}" data-preco="{p["preco"]}" data-cm="{p.get("altura_cm") or 0}">
+  <div class="ft"><a href="{url}" data-select="{p["id"]}" tabindex="-1" aria-hidden="true">{foto}{foto2}</a>{rapido}</div>
+  <h3><a href="{url}" data-select="{p["id"]}">{esc(p["nome"])}</a></h3>
+  <p class="tam">{esc(tamanho(p))}</p>
+  <p class="preco"><b>{brl(p["preco"])}</b>{de}</p>
 </article>'''
 
 
@@ -261,67 +330,82 @@ def pag_texto():
     return f"{base} {obs}".strip()
 
 
+CORES = [("Azul", "#0B2D59"), ("Laranja", "#FF6A00"), ("Preto", "#1B1D22"), ("Branco", "#F7F7F4"),
+         ("Vermelho", "#D3262C"), ("Verde", "#1C9A54"), ("Rosa", "#F0679F")]
+
+
+def cores(nome, legenda, marcada):
+    ops = "".join(f'<label class="cor" title="{n}"><input type="radio" name="{nome}" value="{n}" data-hex="{h}"{" checked" if n == marcada else ""}>'
+                  f'<span style="--c:{h}"></span><em class="sr">{n}</em></label>' for n, h in CORES)
+    return f'<fieldset class="cores"><legend>{legenda}</legend><div>{ops}</div></fieldset>'
+
+
 def personalizados(pre):
-    """Seção de destaque de peças personalizadas. Fotos: config.json -> personalizados_fotos."""
-    tipos = [("nome", "Chaveiros com nome", "Para presentear, lembrancinhas e kits."),
-             ("marca", "Sua logo em 3D", "Chaveiros e brindes com a marca da sua empresa."),
-             ("festa", "Festas e eventos", "Nomes e painéis decorativos para a sua festa."),
-             ("ideia", "Sua ideia", "Conte o que você imagina e avaliamos juntos.")]
-    tipos_html = "".join(f'<li>{ICON[i]}<div><b>{esc(t)}</b><span>{esc(d)}</span></div></li>' for i, t, d in tipos)
-    selos = "".join(f"<li>{ICON['check']}<span>{esc(t)}</span></li>" for t in
-                    ("Sem pedido mínimo", "Você aprova a arte antes da produção", f"Retirada em {LOCAL}"))
-    msg = quote("Olá! Quero fazer uma peça personalizada.")
-    cta = (f'<a class="btn btn-pri" href="https://wa.me/{WHATS}?text={msg}" target="_blank" rel="noopener" data-contato="whatsapp" data-local="personalizados">Pedir um personalizado</a>'
-           if WHATS else f'<a class="btn btn-pri" href="{IG}" target="_blank" rel="noopener" data-contato="instagram" data-local="personalizados">Pedir pelo Instagram</a>')
+    """Personalizados com prévia de chaveiro. Fotos reais: config.json -> personalizados_fotos."""
+    outros = [("Logo da empresa", "Chaveiros e brindes com a sua marca.", "Olá! Quero fazer chaveiros ou brindes com a logo da minha empresa."),
+              ("Painel para festa", "Nomes e painéis decorativos para a mesa ou a parede.", "Olá! Quero um painel ou nome decorativo para uma festa."),
+              ("Outra ideia", "Conte o que você imagina e dizemos se dá para imprimir.", "Olá! Tenho uma ideia de peça personalizada e quero saber se dá para fazer.")]
+    if WHATS:
+        outros_html = "".join(f'<li><a href="{wa(m)}" target="_blank" rel="noopener" data-contato="whatsapp" data-local="personalizados"><b>{esc(t)}</b><span>{esc(d)}</span>{ICON["fora"]}</a></li>' for t, d, m in outros)
+    else:
+        outros_html = "".join(f'<li><a href="{IG}" target="_blank" rel="noopener" data-contato="instagram" data-local="personalizados"><b>{esc(t)}</b><span>{esc(d)}</span>{ICON["fora"]}</a></li>' for t, d, m in outros)
     fotos = [f for f in CFG.get("personalizados_fotos", []) if f.get("src")]
-    fotos_html = (f'<div class="perso-fotos n{min(len(fotos), 4)}">' + "".join(
-        f'<figure class="rv">{pic(pre, f["src"], f.get("alt", ""), "(min-width:900px) 25vw, 50vw")}'
+    fotos_html = (f'<div class="perso-fotos">' + "".join(
+        f'<figure>{pic(pre, f["src"], f.get("alt", ""), "(min-width:900px) 25vw, 50vw")}'
         + (f'<figcaption>{esc(f["legenda"])}</figcaption>' if f.get("legenda") else "") + '</figure>'
         for f in fotos[:4]) + '</div>') if fotos else ""
+    cta = botao_contato("Pedir este chaveiro", "personalizados", "btn btn-mar", 'Olá! Quero um chaveiro personalizado com nome.')
     return f'''<section class="sec perso" id="personalizados" aria-labelledby="t-perso">
   <div class="wrap">
-    <div class="perso-box rv">
-      <div class="perso-txt">
-        <span class="olho">Personalizados</span>
-        <h2 id="t-perso">Do seu jeito: com seu nome, sua marca ou sua ideia.</h2>
-        <p>Criamos peças em 3D sob encomenda para presentear, divulgar a sua marca ou deixar a sua festa com a sua cara. Conte o que você imagina e a gente transforma em peça.</p>
-        <ul class="perso-selos">{selos}</ul>
-        <div class="cta-linha">{cta}</div>
+    <div class="perso-cab"><h2 id="t-perso">Chaveiro com nome, logo da empresa e painel de festa</h2>
+      <p>Fazemos a partir de 1 unidade. Você aprova a arte antes de a peça ir para a impressora.</p></div>
+    <div class="chav" data-chaveiro>
+      <div class="chav-palco"><svg viewBox="0 0 640 300" role="img" aria-label="Prévia do chaveiro com o nome escrito"><g class="g">
+        <circle class="aro-s"/><text class="b-s"></text><circle class="aro"/><text class="b"></text><circle class="furo"/><text class="l-s"></text><text class="l"></text></g></svg></div>
+      <div class="chav-form">
+        <div class="campo"><label for="chav-nome">Nome no chaveiro</label><input id="chav-nome" type="text" maxlength="12" value="Kaevy" autocomplete="off" spellcheck="false"></div>
+        {cores("chav-base", "Cor da base", "Azul")}
+        {cores("chav-letra", "Cor das letras", "Laranja")}
+        {cta}
+        <p class="miudo">Prévia para dar uma ideia. Letra, cores disponíveis, preço e prazo são combinados na conversa.</p>
       </div>
-      <ul class="perso-tipos rv-grupo">{tipos_html}</ul>
-      {fotos_html}
     </div>
+    <ul class="perso-outros">{outros_html}</ul>
+    {fotos_html}
   </div>
 </section>'''
 
 
+def escolher_grandes(prods):
+    """Quantos cards grandes (2x2) fecham a grade de 4 colunas sem buraco, na ordem de "vitrine_grande"."""
+    fila = sorted([p for p in prods if p.get("vitrine_grande")], key=lambda p: p["vitrine_grande"])
+    for b in range(len(fila), -1, -1):
+        if (len(prods) + 3 * b) % 4 == 0:
+            return {p["id"] for p in fila[:b]}
+    return set()
+
+
 def home():
     pre = ""
-    goku = POR_ID.get("goku-ssj4", PRODS[0])
-    hero_img = goku["galeria"][0]
-    benef = [("foto", "Fotos reais", "Veja as peças que produzimos."),
-             ("camadas", "Produção própria", "Impressas e finalizadas pela Kaevy3D."),
-             ("tag", "Preço direto", "Preços próprios na compra direta."),
-             ("pin", f"Retirada em {LOCAL}", "Combinada após a confirmação do pedido.")]
-    benef_html = "".join(f'<li>{ICON[i]}<div><b>{esc(t)}</b><span>{esc(s)}</span></div></li>' for i, t, s in benef)
-    cats_html = "".join(f'''<a class="cat-card rv" {link_cat(pre, k, True)}>{pic(pre, c["imagem"], "", "(min-width:760px) 33vw, 38vw")}
-      <div class="c"><small>{esc(c["nome"])}</small><h3>{esc(c["titulo"])}</h3><p>{esc(c["texto"])}</p><span class="ir">{esc(c["botao"])}</span></div></a>'''
-                        for k, c in CATS.items())
+    grandes = escolher_grandes(PRODS)
     cont = {k: sum(p["categoria"] == k for p in PRODS) for k in CATS}
-    chips = f'<button class="chip" type="button" data-filtro="todos" aria-pressed="true">Todos<span>{len(PRODS)}</span></button>' + "".join(
-        f'<button class="chip" type="button" data-filtro="{k}" aria-pressed="false">{esc(v["nome"])}<span>{cont[k]}</span></button>' for k, v in CATS.items() if cont[k])
-    vit_html = "".join(card(p, pre) for p in PRODS)
+    chips = f'<button class="chip" type="button" data-filtro="todos" aria-pressed="true">Todas <span>{len(PRODS)}</span></button>' + "".join(
+        f'<button class="chip" type="button" data-filtro="{k}" aria-pressed="false">{esc(v["nome"])} <span>{cont[k]}</span></button>' for k, v in CATS.items() if cont[k])
+    # os grandes entram nas posições 1, 6 e 11 para alternar os lados da grade
+    normais = [p for p in PRODS if p["id"] not in grandes]
+    destaque = [p for p in sorted(PRODS, key=lambda x: x.get("vitrine_grande") or 99) if p["id"] in grandes]
+    ordem, passo = [], 4
+    while normais or destaque:
+        if destaque:
+            ordem.append(destaque.pop(0))
+        ordem += normais[:passo]
+        normais = normais[passo:]
+    vit_html = "".join(card(p, pre, p["id"] in grandes) for p in ordem)
 
-    # economia: uma faixa curta no topo da vitrine (sem repetir foto de produto)
-    com_eco = [p for p in PRODS if p["eco"]]
     eco_html = ""
-    if com_eco:
-        ex = goku if goku["eco"] else max(com_eco, key=lambda p: p["eco"])
-        mx = max(p["eco"] for p in com_eco)
-        eco_html = f'''<div class="eco-faixa rv">
-      <div class="eco-n"><small>Compra direta</small><b>até {mx}%</b><span>mais barato que na nossa Shopee</span></div>
-      <p>Ex.: {esc(ex["nome"])} sai de <s>{brl(ex["shopee"])}</s> por <b>{brl(ex["preco"])}</b> comprando direto com a Kaevy3D. <span class="mudo">Preços da nossa própria loja na Shopee verificados em {esc(CFG["data_comparacao"])}.</span></p>
-    </div>'''
+    if MAX_ECO:
+        eco_html = (f'<p>Comprando direto você paga até {MAX_ECO}% menos que na nossa Shopee. '
+                    f'<span class="miudo">Preços da nossa loja conferidos em {esc(CFG["data_comparacao"])}.</span></p>')
 
     aval = [a for a in (CFG.get("avaliacoes") or []) if a.get("texto") and a.get("nome")]
     aval_html = ""
@@ -329,164 +413,126 @@ def home():
         def bloco(a):
             foto = f'<img src="{esc(a["foto"])}" alt="Foto enviada por {esc(a["nome"])}" loading="lazy">' if a.get("foto") else ""
             prod = POR_ID.get(a.get("produto", ""))
-            pl = f' · <a href="produto/{prod["id"]}/">{esc(prod["nome"])}</a>' if prod else ""
-            return f'<blockquote>{foto}<p>“{esc(a["texto"])}”</p><footer>— {esc(a["nome"])}{pl}</footer></blockquote>'
-        aval_html = f'<section class="sec" aria-labelledby="t-aval"><div class="wrap"><div class="sec-cab"><h2 id="t-aval">Quem comprou, mostra.</h2></div><div class="aval">{"".join(bloco(a) for a in aval)}</div></div></section>'
+            pl = f', <a href="produto/{prod["id"]}/">{esc(prod["nome"])}</a>' if prod else ""
+            return f'<blockquote>{foto}<p>“{esc(a["texto"])}”</p><footer>{esc(a["nome"])}{pl}</footer></blockquote>'
+        aval_html = f'<section class="sec" aria-labelledby="t-aval"><div class="wrap"><h2 id="t-aval">Avaliações de quem comprou</h2><div class="aval">{"".join(bloco(a) for a in aval)}</div></div></section>'
 
-    online = CFG.get("modo_compra") == "online" and CFG.get("checkout_online_url")
     canal = "WhatsApp" if WHATS else f"Instagram @{CFG['instagram']}"
-    if online:
-        passos = [("Escolha", "Explore os produtos e encontre sua peça favorita."),
-                  ("Pague", "Pagamento pelo provedor oficial."),
-                  ("Confirme", "Confirmamos disponibilidade ou prazo de produção."),
-                  ("Retire", f"Combine a retirada em {LOCAL}.")]
-    else:
-        passos = [("Escolha", "Explore os produtos e encontre sua peça favorita."),
-                  ("Faça o pedido", f"Selecione a quantidade e envie sua solicitação pelo {canal}."),
-                  ("Confirme", "Nossa equipe informa disponibilidade, condições de pagamento e prazo, quando aplicável."),
-                  ("Retire", f"Combine a retirada em {LOCAL}.")]
-    passos_html = "".join(f"<li><div><b>{esc(t)}</b><p>{esc(s)}</p></div></li>" for t, s in passos)
-
     end = CFG.get("endereco_retirada_publico")
-    resp_ret = (f"A retirada é feita em {end}. Dia e horário são combinados após o alinhamento do pedido." if end else
-                f"A retirada é combinada em {LOCAL}. As informações do local, dia e horário são confirmadas após o alinhamento do pedido.")
-    faq = [("Vocês fazem entrega?", f"No momento, trabalhamos somente com retirada combinada em {LOCAL}. Não realizamos entregas."),
-           ("Os produtos são feitos de qual material?", "As peças são produzidas em impressão 3D utilizando PLA. Esse processo pode deixar linhas de camada discretamente visíveis, além de pequenas variações de acabamento e cor."),
-           ("As peças são brinquedos?", "Não. Os produtos do catálogo são destinados a uso decorativo e colecionável. Não devem ser apresentados como brinquedos, especialmente para crianças pequenas."),
-           ("Posso escolher a cor?", "Alguns produtos podem ter opções de cor. Consulte as alternativas disponíveis na página de cada peça ou confirme com a Kaevy3D antes de fazer o pedido."),
-           ("Como sei se o produto está disponível?", "A disponibilidade pode variar conforme a peça. Antes da confirmação do pedido, informamos se ela está pronta ou qual é o prazo previsto de produção."),
-           ("Por que o preço aqui é diferente da Shopee?", "Aqui você consulta a compra diretamente com a Kaevy3D, em condições específicas de retirada local. Os valores podem ser diferentes dos oferecidos no marketplace."),
+    resp_ret = (f"A retirada é feita em {end}. Dia e horário são combinados depois que o pedido é confirmado." if end else
+                f"A retirada é combinada em {LOCAL}. Local, dia e horário são confirmados na conversa, depois do pedido.")
+    entrega = ((f"Na compra direta, não: a retirada é combinada em {LOCAL}. Para receber em casa, compre pelo anúncio da peça na Shopee ou no Mercado Livre. "
+                "Os links ficam na página de cada produto.") if CANAIS else
+               f"No momento, trabalhamos somente com retirada combinada em {LOCAL}. Não realizamos entregas.")
+    faq = [("Vocês fazem entrega?", entrega),
+           ("Onde faço a retirada?", resp_ret),
+           ("Como sei se a peça está disponível?", "Antes de confirmar o pedido, avisamos se ela está pronta ou qual é o prazo de produção."),
            ("Como funciona o pagamento?", pag_texto() + " Nada é cobrado pelo site."),
-           ("Posso encomendar um produto que não está disponível?", "Consulte a Kaevy3D para verificar se a peça pode ser produzida e qual seria o prazo."),
-           ("Onde faço a retirada?", resp_ret)]
+           ("Por que o preço aqui é diferente da Shopee?", "Aqui você compra direto com a Kaevy3D e retira na Serra. Na Shopee, o preço inclui as tarifas da plataforma."),
+           ("De que material são as peças?", "PLA, impresso em 3D. Esse processo pode deixar linhas de camada discretas e pequenas variações de acabamento e cor."),
+           ("Posso escolher a cor?", "Em algumas peças, sim. Veja as opções na página do produto ou pergunte antes de pedir."),
+           ("As peças são brinquedos?", "Não. São peças decorativas e colecionáveis, e não devem ser dadas como brinquedo, principalmente a crianças pequenas."),
+           ("Fazem uma peça que não está no site?", "Pergunte pelo " + canal + ". Dizemos se dá para produzir e qual seria o prazo.")]
     faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq)
 
-    final_img = POR_ID.get("muttley-15cm", PRODS[0])["galeria"][0]
-    prod_fotos = [("harry-potter-croche", 4, "Detalhes de perto", "Texturas, formatos e acabamentos que você pode conhecer antes de pedir."),
-                  ("presepio-minimalista", 5, "Tamanho de verdade", "Fotos com a peça na mão para você ter noção da escala."),
-                  ("muttley-15cm", 1, "Pronta para ganhar um novo lugar", "A peça finalizada, do jeito que você vai receber.")]
-    prod_html = "".join(f'<figure>{pic(pre, POR_ID[i]["galeria"][n]["src"], POR_ID[i]["galeria"][n]["alt"], "(min-width:760px) 33vw, 100vw")}<figcaption><b>{esc(t)}</b><span>{esc(s)}</span></figcaption></figure>'
-                        for i, n, t, s in prod_fotos if i in POR_ID and len(POR_ID[i]["galeria"]) > n)
-    confia = [("foto", "Fotos reais", "Você vê a peça produzida."),
-              ("camadas", "Produção própria", "Conheça como nossos produtos são feitos."),
-              ("pin", "Retirada combinada", "Atendimento direto para alinhar seu pedido.")]
-    confia_html = "".join(f'<li>{ICON[i]}<div><b>{esc(t)}</b><span>{esc(s)}</span></div></li>' for i, t, s in confia)
+    passos = [("Escolha a peça", "Tamanho e preço estão em cada página."),
+              (f"Peça pelo {canal}", "A mensagem já sai pronta, com peça, quantidade e valor."),
+              ("Combine a retirada", f"Confirmamos prazo, pagamento e o local em {LOCAL}.")]
+    passos_html = "".join(f"<li><b>{esc(t)}</b><span>{esc(s)}</span></li>" for t, s in passos)
+    pix = (CFG.get("pagamentos_confirmados") or [""])[0]
+    casa_html = ""
+    if CANAIS:
+        loja = (f'<a class="btn btn-sec" href="{CFG["shopee_loja"]}" target="_blank" rel="noopener">Ver a loja na Shopee</a>' if CFG.get("shopee_loja") else "")
+        casa_html = f'''<div class="forma">
+        <h3>Receber em casa</h3>
+        <p class="forma-res">Pelo anúncio da peça na Shopee ou no Mercado Livre.</p>
+        <ul class="forma-lista"><li>Frete grátis no Mercado Livre</li><li>Na Shopee, frete grátis com o cupom da plataforma, quando disponível para a sua conta</li><li>Pagamento e prazo da própria plataforma</li><li>Preço maior, por causa das tarifas</li></ul>
+        <p>O link do anúncio está na página de cada peça.</p>
+        {loja}</div>'''
 
-    # palco do topo: recortes reais (fundo removido de fotos/filmagens reais) em img/recortes/<id>.webp
-    # "palco": false tira o produto do carrossel; "palco": N define a posição (menor = primeiro)
-    palco = sorted([p for p in PRODS if p.get("palco", True) is not False and (RAIZ / f"img/recortes/{p['id']}.webp").exists()],
-                   key=lambda p: p.get("palco", 50) if isinstance(p.get("palco"), (int, float)) and not isinstance(p.get("palco"), bool) else 50)
-    palco_html = "".join(f'''<a class="palco-item{' ativo' if i == 0 else ''}" href="produto/{p["id"]}/" data-select="{p["id"]}" aria-label="{esc(p["nome"])}, {brl(p["preco"])}"{'' if i == 0 else ' tabindex="-1"'}>
-        <picture><source type="image/webp" srcset="img/recortes/{p["id"]}-500.webp 500w, img/recortes/{p["id"]}.webp 900w" sizes="(min-width:900px) 440px, 70vw">
-        <img src="img/recortes/{p["id"]}-500.png" alt="{esc(p["nome"])}" {'fetchpriority="high"' if i == 0 else 'loading="lazy"'} decoding="async"></picture>
-        <span class="palco-tag"><small>{esc(CATS[p["categoria"]]["nome"])}</small><b>{esc(p["nome"])}</b><em>{brl(p["preco"])}</em></span></a>''' for i, p in enumerate(palco))
-    atual = ' aria-current="true"'
-    palco_pontos = "".join(f'<button type="button" aria-label="Mostrar {esc(p["nome"])}"{atual if i == 0 else ""}><i></i></button>' for i, p in enumerate(palco))
-    preload = (f'<link rel="preload" as="image" type="image/webp" imagesrcset="img/recortes/{palco[0]["id"]}-500.webp 500w, img/recortes/{palco[0]["id"]}.webp 900w" '
-               f'imagesizes="(min-width:900px) 440px, 70vw" fetchpriority="high">') if palco else ""
-    marquee_itens = ["Colecionáveis", "Fé & decoração", "Presentes criativos", "Feito em impressão 3D", f"Retirada em {LOCAL}", "Fotos reais", "Preço direto"]
-    marquee = "".join(f"<span>{esc(t)}</span><i aria-hidden=\"true\">✦</i>" for t in marquee_itens)
+    pecas_regua = [POR_ID[i] for i in CFG.get("regua_inicio", []) if i in POR_ID and na_regua(POR_ID[i])] or [p for p in PRODS if na_regua(p)]
+    mn, mx = min(p["preco"] for p in PRODS), max(p["preco"] for p in PRODS)
+    casa_txt = ", ou receba em casa pela Shopee e pelo Mercado Livre" if CANAIS else ""
+
     reels = [p for p in PRODS if p.get("reel") or p.get("video")]
-    reels_html = "".join(f'''<figure class="reel rv">
-        <video muted loop playsinline preload="none" poster="{(p.get("reel") or p["video"])["poster"]}" aria-label="Vídeo: {esc(p["nome"])}"><source src="{(p.get("reel") or p["video"])["src"]}" type="video/mp4"></video>
-        <figcaption><a href="produto/{p["id"]}/" data-select="{p["id"]}"><b>{esc(p["nome"])}</b><span>{brl(p["preco"])} · ver peça →</span></a></figcaption></figure>''' for p in reels)
-    reels_sec = (f'''<section class="sec escuro reels-sec" aria-labelledby="t-reels">
-  <div class="wrap reels-wrap">
-    <div class="sec-cab"><span class="olho">Em movimento</span><h2 id="t-reels">Veja as peças de todos os ângulos.</h2>
-      <p>Vídeos das nossas peças, do jeito que aparecem no @{esc(CFG["instagram"])}.</p>
-      <p class="reels-mais"><a class="btn btn-sec" href="{IG}" target="_blank" rel="noopener" data-contato="instagram" data-local="reels">Ver mais no Instagram</a></p></div>
-    <div class="reels">{reels_html}</div>
+    def leve(p):      # previa.mp4 = 12 s, sem áudio, ~0,5 MB; o vídeo completo fica na página do produto
+        r = f'img/p/{p["id"]}/previa.mp4'
+        return r if (RAIZ / r).is_file() else (p.get("reel") or p["video"])["src"]
+    reels_html = "".join(f'''<li><a href="produto/{p["id"]}/" data-select="{p["id"]}">
+        <video muted loop playsinline preload="none" poster="{(p.get("reel") or p["video"])["poster"]}" aria-label="Vídeo: {esc(p["nome"])}"><source src="{leve(p)}" type="video/mp4"></video>
+        <span><b>{esc(curto(p))}</b>{brl(p["preco"])}</span></a></li>''' for p in reels)
+    reels_sec = (f'''<section class="sec videos" id="producao" aria-labelledby="t-vid">
+  <div class="wrap">
+    <div class="linha-cab"><h2 id="t-vid">Vídeos das peças</h2>
+      <div class="linha-acoes"><button class="btn btn-sec" type="button" data-pausar aria-pressed="false">Pausar vídeos</button>
+      <a class="btn btn-sec" href="{IG}" target="_blank" rel="noopener" data-contato="instagram" data-local="reels">Ver no Instagram</a></div></div>
   </div>
+  <div class="wrap"><ul class="reels">{reels_html}</ul></div>
 </section>''' if reels else "")
 
-    whats_hero = (f'<a class="btn btn-sec btn-hero-2" href="https://wa.me/{WHATS}" target="_blank" rel="noopener" data-contato="whatsapp" data-local="hero">Falar no WhatsApp</a>' if WHATS else "")
-    whats_final = (f'<a class="btn btn-sec" href="https://wa.me/{WHATS}" target="_blank" rel="noopener" data-contato="whatsapp" data-local="final">Tirar dúvidas no WhatsApp</a>' if WHATS else "")
-    perso_html = personalizados(pre)
-    corpo = f'''<section class="hero escuro" aria-labelledby="t-hero">
+    corpo = f'''<section class="topo" aria-labelledby="t-hero">
   <div class="wrap">
-    <div class="texto">
-      <div class="t1">
-        <span class="olho">Colecionáveis, decoração e presentes criativos</span>
-        <h1 id="t-hero">Sua paixão merece um <mark>lugar de destaque</mark>.</h1>
-        <p class="sub">Do personagem que marcou sua infância ao presente que surpreende: descubra peças feitas em 3D para colecionar, decorar e dar de presente.</p>
-      </div>
-      <div class="cta-linha"><a class="btn btn-pri btn-hero" href="#vitrine" data-ir-cat="todos">Explorar as peças</a>{whats_hero}</div>
+    <div class="topo-txt">
+      <h1 id="t-hero">Bonecos e presentes impressos em 3D na Serra, ES</h1>
+      <p>São {len(PRODS)} peças, de {brl(mn).replace(" ", "&nbsp;")} a {brl(mx).replace(" ", "&nbsp;")}. Peça pelo {canal} e retire na Serra{casa_txt}.</p>
+      <div class="acoes"><a class="btn btn-pri" href="#vitrine" data-ir-cat="todos">Ver as {len(PRODS)} peças</a><a class="btn btn-sec" href="#personalizados">Fazer um personalizado</a></div>
     </div>
-    <div class="palco" aria-roledescription="carrossel" aria-label="Peças em destaque">
-      <div class="palco-luz" aria-hidden="true"></div>
-      <div class="palco-anel" aria-hidden="true"></div>
-      <div class="palco-chao" aria-hidden="true"></div>
-      <div class="palco-itens">{palco_html}</div>
-      <div class="palco-ctl"><button type="button" class="palco-ant" aria-label="Peça anterior">‹</button><div class="palco-pontos">{palco_pontos}</div><button type="button" class="palco-prox" aria-label="Próxima peça">›</button></div>
-    </div>
+    {regua(pre, pecas_regua, anima=True)}
   </div>
 </section>
 
-<div class="faixa" aria-hidden="true"><div class="faixa-trilho">{marquee}{marquee}</div></div>
-
-<section class="benef" aria-label="Benefícios"><div class="wrap"><ul>{benef_html}</ul></div></section>
-
-<section class="sec" id="vitrine" aria-labelledby="t-vit">
+<section class="sec vit" id="vitrine" aria-labelledby="t-vit">
   <div class="wrap">
-    <div class="sec-cab"><h2 id="t-vit">Encontre sua próxima peça favorita.</h2><p>De personagens que marcaram histórias a presentes criativos. Explore as peças e escolha aquela que combina com você.</p></div>
-    <div class="filtros" role="group" aria-label="Filtrar por categoria">{chips}</div>
+    <div class="sec-cab"><h2 id="t-vit">Peças, tamanhos e preços</h2>{eco_html}</div>
+    <div class="barra-vit">
+      <div class="filtros" role="group" aria-label="Filtrar por categoria">{chips}</div>
+      <div class="ordem"><label for="ordenar">Ordenar</label><select id="ordenar"><option value="">Em destaque</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="tamanho">Maior tamanho</option></select></div>
+    </div>
     <p id="vitrine-status" class="sr" aria-live="polite"></p>
-    <div class="grade">{vit_html}</div>
+    <div class="grade{' com-grandes' if grandes else ''}">{vit_html}</div>
     <p id="vitrine-vazio" class="vazio" hidden>Nenhuma peça nesta categoria no momento. <a href="#vitrine" data-ir-cat="todos">Ver todas</a></p>
-    {eco_html}
   </div>
 </section>
 
-{perso_html}
+{personalizados(pre)}
 
-<section class="sec escuro reels-sec" id="producao" aria-labelledby="t-prod">
-  <div class="wrap reels-wrap">
-    <div>
-      <div class="sec-cab"><span class="olho">Da nossa impressora para o seu cantinho favorito</span><h2 id="t-prod">Feito pela Kaevy3D. Escolhido por você.</h2>
-        <p>Produzimos nossas peças em impressão 3D e mostramos seus detalhes para você conhecer o produto antes de pedir. Seja para sua coleção, decoração ou para presentear, queremos que você saiba exatamente o que está escolhendo.</p></div>
-      <ul class="confia rv-grupo">{confia_html}</ul>
-      <p class="reels-mais"><a class="btn btn-sec" href="{IG}" target="_blank" rel="noopener" data-contato="instagram" data-local="reels">Ver mais vídeos no Instagram</a></p>
-    </div>
-    {f'<div class="reels">{reels_html}</div>' if reels else ''}
-  </div>
-</section>
+{reels_sec}
 
 {aval_html}
 
-<section class="sec" id="como-comprar" aria-labelledby="t-como">
+<section class="sec compra" id="como-comprar" aria-labelledby="t-como">
   <div class="wrap">
-    <div class="sec-cab"><h2 id="t-como">Escolheu sua peça? O próximo passo é simples.</h2></div>
-    <ol class="passos rv-grupo">{passos_html}</ol>
-    <div class="retirada-aviso">{ICON["pin"]}<span><b>Somente retirada em {esc(LOCAL)}.</b> Não fazemos entrega. Local, dia e horário são combinados depois da confirmação do pedido. <a href="politicas/retirada/">Ver política de retirada</a></span></div>
-  </div>
-</section>
-
-<section class="sec" style="padding-top:0" aria-labelledby="t-faq">
-  <div class="wrap">
-    <div class="sec-cab"><h2 id="t-faq">Perguntas frequentes</h2></div>
-    <div class="faq">{faq_html}</div>
-  </div>
-</section>
-
-<section class="sec escuro final final-txt" aria-labelledby="t-final">
-  <div class="wrap">
-    <h2 id="t-final">O próximo destaque da sua estante pode estar aqui.</h2>
-    <p>Escolha sua peça, envie o pedido e combine a retirada em {esc(LOCAL)}.</p>
-    <div class="cta-linha"><a class="btn btn-pri" href="#vitrine" data-ir-cat="todos">Ver todas as peças</a>{whats_final}</div>
+    <h2 id="t-como">{'Duas formas de comprar' if CANAIS else 'Como comprar'}</h2>
+    <div class="formas{'' if CANAIS else ' uma'}">
+      <div class="forma direta">
+        <h3>Direto com a Kaevy3D</h3>
+        <p class="forma-res">Menor preço, com retirada combinada em {esc(LOCAL)}.{f' Pagamento por {esc(pix)}.' if pix else ''}</p>
+        <ol class="passos">{passos_html}</ol>
+        {botao_contato("Chamar no WhatsApp" if WHATS else "Chamar no Instagram", "como-comprar")}
+      </div>
+      {casa_html}
+    </div>
+    <div class="duvidas"><h2 id="t-faq">Dúvidas</h2><div class="faq">{faq_html}</div></div>
   </div>
 </section>'''
     ld = [{"@context": "https://schema.org", "@type": "Organization", "name": "Kaevy3D", "url": BASE_URL,
            "logo": BASE_URL + "img/logo.png", "sameAs": [IG]},
           {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
               {"@type": "ListItem", "position": i + 1, "url": f"{BASE_URL}produto/{p['id']}/", "name": p["nome"]} for i, p in enumerate(PRODS)]}]
-    return pagina(pre, "Kaevy3D | Colecionáveis, Decoração e Presentes em 3D",
-                  f"Descubra colecionáveis, peças de decoração e presentes criativos produzidos em 3D. Compre direto da Kaevy3D e combine a retirada em {LOCAL}.",
-                  BASE_URL, BASE_URL + "img/og.jpg", corpo, eh_home=True, ld=ld, preload=preload)
+    return pagina(pre, "Kaevy3D | Bonecos e presentes impressos em 3D na Serra, ES",
+                  f"Bonecos colecionáveis, decoração de fé, presentes e personalizados impressos em 3D. Compre direto da Kaevy3D e combine a retirada em {LOCAL}.",
+                  BASE_URL, BASE_URL + "img/og.jpg", corpo, eh_home=True, ld=ld)
 
 
 # ---------------------------------------------------------------- produto
 DISP = {"pronta": "Pronta entrega.", "encomenda": "Produção sob encomenda.", "indisponivel": "Indisponível no momento.",
-        "a_confirmar": "Disponibilidade confirmada durante o atendimento."}
+        "a_confirmar": "Disponibilidade confirmada na conversa."}
+
+
+def slug(t):
+    import unicodedata
+    t = unicodedata.normalize("NFD", t.lower())
+    return "-".join("".join(c if c.isalnum() else " " for c in t if unicodedata.category(c) != "Mn").split())
 
 
 def produto(p):
@@ -495,96 +541,112 @@ def produto(p):
     gal = p["galeria"]
     vid = p.get("video")
     n_itens = len(gal) + (1 if vid else 0)
-    retrato = lambda g: "goku-ssj4" in g["src"]
-    slides = "".join(f'''<figure class="slide{' retrato' if retrato(g) else ''}" data-full="{pre}{g["src"]}" data-alt="{esc(g["alt"])}">
-        <button type="button" aria-label="Ampliar foto {i + 1} de {len(gal)}">{pic(pre, g["src"], g["alt"], "(min-width:900px) 52vw, 100vw", 850 if retrato(g) else 1200, 1200, eager=(i == 0))}</button>
-        <span class="lupa">{ICON["lupa"]}</span>{'<span class="ilus">Imagem ilustrativa</span>' if g.get("ilustrativa") else ""}</figure>''' for i, g in enumerate(gal))
+    slides = "".join(f'''<figure class="slide" data-full="{pre}{g["src"]}" data-alt="{esc(g["alt"])}">
+        <button type="button" aria-label="Ampliar foto {i + 1} de {len(gal)}">{pic(pre, g["src"], g["alt"], "(min-width:900px) 52vw, 100vw", eager=(i == 0))}</button>
+        {'<span class="ilus">Imagem ilustrativa</span>' if g.get("ilustrativa") else ""}</figure>''' for i, g in enumerate(gal))
     minis = "".join(f'<button type="button" aria-label="Ver foto {i + 1}" aria-current="{"true" if i == 0 else "false"}"><img src="{pre}{g["src"]}-600.jpg" alt="" width="72" height="72" loading="lazy"></button>' for i, g in enumerate(gal))
     if vid:
         slides += f'''<figure class="slide video"><video controls playsinline muted preload="none" poster="{pre}{vid["poster"]}" aria-label="{esc(vid.get("alt", "Vídeo do produto"))}"><source src="{pre}{vid["src"]}" type="video/mp4"></video></figure>'''
         minis += f'<button type="button" class="mini-video" aria-label="Ver vídeo" aria-current="false"><img src="{pre}{vid["poster"]}" alt="" width="72" height="72" loading="lazy"><span>{ICON["play"]}</span></button>'
     if n_itens < 2:
         minis = ""
-    pontos = "".join(f'<i class="{"on" if i == 0 else ""}"></i>' for i in range(n_itens)) if n_itens > 1 else ""
-    contador = f'<span class="contador" aria-hidden="true"><b>1</b>/{n_itens}</span>' if n_itens > 1 else ""
-    eco = (f'<p class="eco-linha">Na nossa Shopee: <s>{brl(p["shopee"])}</s> · <b>economia de {brl(p["eco_rs"])} ({p["eco"]}%)</b></p>' if p["eco"] else "")
+    setas = (f'<button type="button" class="ic-btn seta ant" aria-label="Foto anterior">{ICON["ant"]}</button><button type="button" class="ic-btn seta prox" aria-label="Próxima foto">{ICON["prox"]}</button>'
+             f'<span class="contador" aria-hidden="true"><b>1</b>/{n_itens}</span>') if n_itens > 1 else ""
+    eco = (f'<p class="eco-linha"><s>{brl(p["shopee"])}</s> na nossa Shopee. Aqui você economiza {brl(p["eco_rs"])} ({p["eco"]}%).</p>' if p["eco"] else "")
     opcoes = ""
     for v in p.get("variacoes") or []:
         ops = [o for o in v.get("opcoes", []) if o]
         if ops:   # só mostra o seletor quando existem opções reais cadastradas
-            opts = "".join(f'<option>{esc(o)}</option>' for o in ops)
-            opcoes += f'<div class="campo"><label for="opcao">{esc(v.get("nome", "Opção"))}</label><select id="opcao">{opts}</select></div>'
+            foto_de = lambda o: next((i for i, g in enumerate(gal) if g["src"].endswith("-" + slug(o))), -1)
+            botoes = ""
+            for i, o in enumerate(ops):
+                f = foto_de(o)
+                mini = f'<img src="{pre}{gal[f]["src"]}-600.jpg" alt="" width="56" height="56" loading="lazy">' if f >= 0 else ""
+                botoes += (f'<label class="op{" com-foto" if mini else ""}"><input type="radio" name="opcao" value="{esc(o)}" data-foto="{f}"{" checked" if i == 0 else ""}>'
+                           f'<span>{mini}{esc(o)}</span></label>')
+            opcoes += f'<fieldset class="ops"><legend>{esc(v.get("nome", "Opção"))}</legend><div>{botoes}</div></fieldset>'
     disp_k = p.get("disponibilidade", "a_confirmar")
     indisp = disp_k == "indisponivel"
     if WHATS:
         dis_a = ' aria-disabled="true"' if indisp else ""
         dis_b = " disabled" if indisp else ""
-        cta = (f'<a id="pedido-cta" class="btn btn-pri btn-bloco btn-grande" data-pedir-whats data-contato="whatsapp" data-local="produto" href="https://wa.me/{WHATS}" target="_blank" rel="noopener"{dis_a}>Pedir esta peça pelo WhatsApp</a>'
-               f'<button class="btn btn-sec btn-bloco" type="button" data-add-sacola{dis_b}>Adicionar à sacola</button>')
-        barra_btn = f'<a class="btn btn-pri" data-pedir-whats data-contato="whatsapp" data-local="barra" href="https://wa.me/{WHATS}" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>'
-        ajuda = "Abre uma conversa com a Kaevy3D com produto, quantidade e valor já preenchidos. O pedido só é confirmado na conversa."
+        cta = (f'<a id="pedido-cta" class="btn btn-pri btn-bloco" data-pedir-whats data-contato="whatsapp" data-local="produto" href="{wa()}" target="_blank" rel="noopener"{dis_a}>Pedir pelo WhatsApp</a>'
+               f'<button class="btn btn-sec btn-bloco" type="button" data-add-sacola{dis_b}>Colocar na sacola</button>')
+        barra_btn = f'<a class="btn btn-pri" data-pedir-whats data-contato="whatsapp" data-local="barra" href="{wa()}" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>'
+        ajuda = "A mensagem abre pronta, com peça, quantidade e valor. O pedido só vale depois de confirmado na conversa."
     else:
-        cta = (f'<a id="pedido-cta" class="btn btn-pri btn-bloco btn-grande" data-pedir-insta data-contato="instagram" data-local="produto" href="{IG}" target="_blank" rel="noopener">Copiar resumo e pedir pelo Instagram</a>'
-               f'<button class="btn btn-sec btn-bloco" type="button" data-copiar>Só copiar o resumo</button>')
+        cta = (f'<a id="pedido-cta" class="btn btn-pri btn-bloco" data-pedir-insta data-contato="instagram" data-local="produto" href="{IG}" target="_blank" rel="noopener">Copiar resumo e pedir pelo Instagram</a>'
+               f'<button class="btn btn-sec btn-bloco" type="button" data-copiar>Copiar só o resumo</button>')
         barra_btn = f'<a class="btn btn-pri" data-pedir-insta data-contato="instagram" data-local="barra" href="{IG}" target="_blank" rel="noopener">Pedir pelo Instagram</a>'
         ajuda = f"Copie o resumo do produto e envie para @{CFG['instagram']} para confirmar o pedido. Nada é cobrado aqui."
-    destaques = "".join(f"<li>{ICON['check']}<span>{esc(c)}</span></li>" for c in p["caracteristicas"][:3])
+    casa = ""
+    if CANAIS and (p.get("shopee_url") or p.get("ml_url")):
+        ls = ""
+        if p.get("ml_url"):
+            ls += f'<a href="{p["ml_url"]}" target="_blank" rel="noopener" data-canal="mercado-livre"><b>Mercado Livre</b><span>Frete grátis</span>{ICON["fora"]}</a>'
+        if p.get("shopee_url"):
+            preco_sh = (f'{brl(p["shopee"])}. ' if p.get("shopee") else "") + "Frete grátis com cupom, quando disponível"
+            ls += f'<a href="{p["shopee_url"]}" target="_blank" rel="noopener" data-canal="shopee"><b>Shopee</b><span>{preco_sh}</span>{ICON["fora"]}</a>'
+        casa = f'<div class="casa"><h2>Receber em casa</h2>{ls}</div>'
     feats = "".join(f"<li>{esc(c)}</li>" for c in p["caracteristicas"])
+    nota = f'<p class="nota-foto">{esc(p["nota_fotos"])}</p>' if p.get("nota_fotos") else ""
     rel = [q for q in PRODS if q["id"] != p["id"] and q["categoria"] == p["categoria"]]
     rel += [q for q in PRODS if q["id"] != p["id"] and q not in rel]
     rel_html = "".join(card(q, pre) for q in rel[:4])
     prazo = (" Prazo: " + esc(p["prazo"])) if p.get("prazo") else ""
     end = CFG.get("endereco_retirada_publico")
-    ret_txt = f"Retirada combinada em {esc(end or LOCAL)}." + " Não fazemos entrega."
+    nome_h1, _, tam_h1 = p["titulo"].partition(" — ")
+    tam_h1 = f'<span class="tam-h1">{esc(tam_h1)}</span>' if tam_h1 else ""
+    escala_sec = ""
+    if na_regua(p):
+        escala_sec = f'''<section class="sec escala-sec" aria-labelledby="t-esc"><div class="wrap">
+  <h2 id="t-esc">{esc(curto(p))} perto das outras peças</h2><p>Todas na mesma escala. {"Esta mede " + p["regua_rotulo"] if p.get("regua_rotulo") else "Esta tem " + str(p["altura_cm"]) + " cm de altura"}.</p>
+  {regua(pre, [q for q in PRODS if na_regua(q)], atual=p["id"])}</div></section>'''
     corpo = f'''<div class="wrap">
-  <nav class="migalha" aria-label="Você está em"><a href="{pre}">Início</a> › <a href="{pre}?cat={p["categoria"]}#vitrine">{esc(CATS[p["categoria"]]["nome"])}</a> › <span aria-current="page">{esc(p["nome"])}</span></nav>
+  <nav class="migalha" aria-label="Você está em"><a href="{pre}">Início</a><span>/</span><a href="{pre}?cat={p["categoria"]}#vitrine">{esc(CATS[p["categoria"]]["nome"])}</a><span>/</span><span aria-current="page">{esc(p["nome"])}</span></nav>
   <div class="pp">
     <div class="gal" aria-label="Fotos do produto">
-      <div class="trilho-caixa"><div class="trilho">{slides}</div>{contador}</div>
+      <div class="trilho-caixa"><div class="trilho">{slides}</div>{setas}</div>
       <div class="miniaturas">{minis}</div>
-      <div class="pontos" aria-hidden="true">{pontos}</div>
+      {nota}
     </div>
     <div class="info">
-      <span class="cat-n">{esc(CATS[p["categoria"]]["nome"])}</span>
-      <h1>{esc(p["titulo"])}</h1>
+      <h1>{esc(nome_h1)}{tam_h1}</h1>
       <p class="headline">{esc(p["headline"])}</p>
-      <div class="preco" aria-label="Preço {brl(p['preco'])}"><span class="v">{brl(p["preco"])}</span><span class="un">na compra direta</span></div>
+      <p class="preco-g" aria-label="Preço {brl(p['preco'])}">{brl(p["preco"])}</p>
       {eco}
-      <ul class="destaques">{destaques}</ul>
-      <div class="caixa">
-        {opcoes}
-        <div class="linha-qtd"><label for="qtd">Quantidade</label>
-          <div class="qtd"><button type="button" data-qtd="-1" aria-label="Diminuir quantidade">−</button><input id="qtd" type="number" inputmode="numeric" min="1" max="20" value="1"><button type="button" data-qtd="1" aria-label="Aumentar quantidade">+</button></div></div>
-        <details class="obs-det"><summary>Adicionar observação (opcional)</summary>
-          <div class="campo"><label for="obs" class="sr">Observação</label><textarea id="obs" maxlength="300" placeholder="Ex.: é para presente, prefiro retirar à noite..."></textarea></div></details>
-        <div class="total"><span>Valor total estimado</span><b data-total aria-live="polite">{brl(p["preco"])}</b></div>
-        <div class="pedido">{cta}
-          <p class="ajuda">{esc(ajuda)}</p>
-          <p class="status" id="pedido-status" role="status" aria-live="polite"></p>
-          <details class="resumo"><summary>Ver a mensagem do pedido</summary><pre class="resumo-pre" id="resumo-texto"></pre></details>
-        </div>
-        <ul class="condicoes">
-          <li>{ICON["info"]}<span>{esc(DISP.get(disp_k, DISP["a_confirmar"]))}{prazo}</span></li>
-          <li>{ICON["pin"]}<span>{ret_txt} <a href="{pre}politicas/retirada/">Como funciona</a></span></li>
-          <li>{ICON["cartao"]}<span>{esc(pag_texto())}</span></li>
-        </ul>
+      {opcoes}
+      <div class="linha-qtd"><label for="qtd">Quantidade</label>
+        <div class="qtd"><button type="button" data-qtd="-1" aria-label="Diminuir quantidade">−</button><input id="qtd" type="number" inputmode="numeric" min="1" max="20" value="1"><button type="button" data-qtd="1" aria-label="Aumentar quantidade">+</button></div>
+        <p class="total"><span>Total estimado</span> <b data-total aria-live="polite">{brl(p["preco"])}</b></p></div>
+      <details class="obs-det"><summary>Escrever uma observação</summary>
+        <div class="campo"><label for="obs" class="sr">Observação</label><textarea id="obs" maxlength="300" placeholder="Ex.: é para presente, prefiro retirar à noite"></textarea></div></details>
+      <div class="pedido">{cta}
+        <p class="miudo">{esc(ajuda)}</p>
+        <p class="status" id="pedido-status" role="status" aria-live="polite"></p>
+        <details class="resumo"><summary>Ver a mensagem do pedido</summary><pre class="resumo-pre" id="resumo-texto"></pre></details>
       </div>
-      <div class="desc">
-        <h2>Sobre a peça</h2>
-        <p>{esc(p["descricao"])}</p>
-        <h2>Características</h2>
-        <ul>{feats}</ul>
-        <p class="aviso-pla">Peça decorativa produzida por impressão 3D em PLA: linhas de camada discretas e pequenas variações de acabamento e cor podem aparecer. Não é brinquedo.</p>
-      </div>
+      <dl class="condicoes">
+        <div><dt>Retirada</dt><dd>Combinada em {esc(end or LOCAL)}, sem entrega na compra direta. <a href="{pre}politicas/retirada/">Como funciona a retirada</a></dd></div>
+        <div><dt>Prazo</dt><dd>{esc(DISP.get(disp_k, DISP["a_confirmar"]))}{prazo}</dd></div>
+        <div><dt>Pagamento</dt><dd>{esc(pag_texto())}</dd></div>
+      </dl>
+      {casa}
     </div>
   </div>
+  <div class="desc">
+    <div><h2>Sobre a peça</h2><p>{esc(p["descricao"])}</p></div>
+    <div><h2>Medidas e material</h2><ul>{feats}</ul>
+    <p class="miudo">Peça decorativa produzida por impressão 3D em PLA: linhas de camada discretas e pequenas variações de acabamento e cor podem aparecer. Não é brinquedo.</p></div>
+  </div>
 </div>
-<section class="relac" aria-labelledby="t-rel"><div class="wrap"><div class="sec-cab"><h2 id="t-rel">Você também pode gostar</h2></div><div class="grade">{rel_html}</div></div></section>
+{escala_sec}
+<section class="sec relac" aria-labelledby="t-rel"><div class="wrap"><h2 id="t-rel">Outras peças</h2><div class="grade">{rel_html}</div></div></section>
 <dialog class="zoom" aria-label="Foto ampliada">
   <picture><source type="image/webp"><img alt=""></picture>
-  <div class="ctl"><button type="button" class="ant" aria-label="Foto anterior">‹ Anterior</button><span class="cont"></span><button type="button" class="prox" aria-label="Próxima foto">Próxima ›</button><button type="button" class="fechar">Fechar</button></div>
+  <div class="ctl"><button type="button" class="btn btn-sec ant">Anterior</button><span class="cont"></span><button type="button" class="btn btn-sec prox">Próxima</button><button type="button" class="btn btn-sec fechar">Fechar</button></div>
 </dialog>
-<div class="barra-compra" aria-hidden="true"><span class="b-info"><span class="b-nome">{esc(p["nome"])}</span><span class="v" data-total>{brl(p["preco"])}</span></span>{barra_btn}</div>'''
+<div class="barra-compra" aria-hidden="true"><span class="b-info"><span class="b-nome">{esc(curto(p))}</span><b data-total>{brl(p["preco"])}</b></span>{barra_btn}</div>'''
     img_abs = BASE_URL + gal[0]["src"] + ".jpg"
     ld = [{"@context": "https://schema.org", "@type": "Product", "name": p["nome"], "description": p["descricao"],
            "image": [BASE_URL + g["src"] + ".jpg" for g in gal], "sku": p["id"], "brand": {"@type": "Brand", "name": "Kaevy3D"},
@@ -596,7 +658,7 @@ def produto(p):
               {"@type": "ListItem", "position": 2, "name": CATS[p["categoria"]]["nome"], "item": f"{BASE_URL}?cat={p['categoria']}"},
               {"@type": "ListItem", "position": 3, "name": p["nome"], "item": url}]}]
     extra = f'<script type="application/json" id="produto">{json.dumps({"id": p["id"]})}</script>'
-    return pagina(pre, f"{p['titulo']} | {brl(p['preco'])} | Kaevy3D", p["seo_description"], url, img_abs, corpo, ld=ld, extra_json=extra)
+    return pagina(pre, f"{p['titulo']} | {brl(p['preco'])} | Kaevy3D", p["seo_description"], url, img_abs, corpo, ld=ld, extra_json=extra, classe="pag-produto")
 
 
 # ---------------------------------------------------------------- políticas
@@ -604,7 +666,7 @@ def politica(slug, titulo, desc, secoes):
     pre = "../../"
     blocos = "".join(f"<h2>{esc(h)}</h2>" + "".join(f"<p>{t}</p>" for t in ps) for h, ps in secoes)
     corpo = f'''<div class="wrap"><article class="doc">
-  <nav class="migalha" aria-label="Você está em"><a href="{pre}">Início</a> › <span aria-current="page">{esc(titulo)}</span></nav>
+  <nav class="migalha" aria-label="Você está em"><a href="{pre}">Início</a><span>/</span><span aria-current="page">{esc(titulo)}</span></nav>
   <h1>{esc(titulo)}</h1>
   {blocos}
   <p class="atualizado">Última revisão desta página: {HOJE}.</p>
@@ -640,7 +702,7 @@ POLITICAS = {
 
 def pagina_404():
     bp = CFG["base_path"]
-    corpo = f'''<div class="wrap"><div class="doc" style="text-align:center;margin:0 auto">
+    corpo = f'''<div class="wrap"><div class="doc">
   <h1>Página não encontrada</h1><p>O endereço pode ter mudado. Veja todas as peças na vitrine.</p>
   <p><a class="btn btn-pri" href="{bp}#vitrine">Ver as peças</a></p></div></div>'''
     return pagina(bp, "Página não encontrada | Kaevy3D", "Página não encontrada.", BASE_URL, BASE_URL + "img/og.jpg", corpo).replace(

@@ -18,7 +18,9 @@
   "pagamento_obs": "Cartão de crédito: consulte as taxas.",
   "_pagamento_obs": "Observação exibida junto das formas de pagamento (produto, FAQ e rodapé).",
   "comparacao_shopee": true,
-  "data_comparacao": "06/11/2026",
+  "data_comparacao": "22/12/2026",
+  "mostrar_marketplaces": true,
+  "_mostrar_marketplaces": "true = mostra os links 'Receber em casa' (Shopee e Mercado Livre) usando shopee_url e ml_url de cada produto. false = o site volta a falar só de retirada.",
   "avaliacoes": [],
   "_avaliacoes": "Somente depoimentos reais e autorizados: {\"nome\": \"Ana, Serra\", \"texto\": \"...\", \"produto\": \"goku-ssj4\", \"foto\": \"img/avaliacoes/x.jpg\", \"data\": \"2026-11\"}. Lista vazia = seção não aparece.",
   "ga4_id": "",
@@ -28,5 +30,18 @@
   "base_url": "https://kaiqueepereiraa.github.io/kaevy3d-catalogo/",
   "base_path": "/kaevy3d-catalogo/",
   "_personalizados_fotos": "Fotos da seção Personalizados (home). Até 4. Cada uma: {\"src\": \"img/p/personalizados/01-nome\" (sem extensão; precisa de -600.jpg/.jpg/-600.webp/.webp), \"alt\": \"descrição\", \"legenda\": \"opcional\"}. Vazio = seção só com texto.",
-  "personalizados_fotos": []
+  "personalizados_fotos": [],
+  "regua_inicio": [
+    "kit-ele-vive",
+    "turma-do-chaves-croche",
+    "harry-potter-croche",
+    "jesus-cadeira-de-balanco",
+    "muttley-15cm",
+    "homem-de-ferro",
+    "crash-bandicoot",
+    "goku-ssj4",
+    "naruto-uzumaki"
+  ],
+  "_regua_inicio": "Peças que aparecem em escala no topo da página inicial. Cada uma precisa de altura_cm no produtos.json e do recorte em img/escala/<id>.webp (ver README).",
+  "shopee_loja": "https://shopee.com.br/shop/328641179"
 }

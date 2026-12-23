@@ -10,6 +10,10 @@
   const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* transições só depois do carregamento (ver site.css) */
+  const ligar = () => requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.add("pronto"), 60));
+  document.readyState === "complete" ? ligar() : addEventListener("load", ligar, { once: true });
+
   /* ===== analytics =====
      Só existe se config.json tiver um ga4_id real. O gtag só é carregado depois que o visitante aceita
      (analytics_exigir_consentimento=true, padrão). Eventos: view_item_list, view_item, select_category,
@@ -87,13 +91,28 @@
   const vitrine = $("#vitrine");
   const chips = $$("[data-filtro]");
   const cardsV = $$("#vitrine .card");
+  const gradeV = $("#vitrine .grade"), ordemSel = $("#ordenar");
+  const temGrandes = !!gradeV?.classList.contains("com-grandes");
+  $$(".grande", gradeV || document).forEach((c, k) => c.classList.toggle("dir", k % 2 === 1));   // alterna o lado dos cards grandes
+  let catAtual = "todos";
+  const ajustarGrade = () => gradeV?.classList.toggle("com-grandes", temGrandes && catAtual === "todos" && !ordemSel?.value);
+  const ordenar = () => {
+    const v = ordemSel?.value || "", num = (c, k) => Number(c.dataset[k]) || 0;
+    const l = [...cardsV];
+    if (v === "menor") l.sort((a, b) => num(a, "preco") - num(b, "preco"));
+    if (v === "maior") l.sort((a, b) => num(b, "preco") - num(a, "preco"));
+    if (v === "tamanho") l.sort((a, b) => num(b, "cm") - num(a, "cm"));
+    l.forEach(c => gradeV.appendChild(c)); ajustarGrade();
+  };
+  ordemSel?.addEventListener("change", ordenar);
   const aplicarFiltro = (cat, rolar, imediato) => {
     if (!vitrine) return;
-    let n = 0;
+    let n = 0; catAtual = cat;
     cardsV.forEach(c => { const ok = cat === "todos" || c.dataset.cat === cat; c.hidden = !ok; n += ok; });
     chips.forEach(ch => ch.setAttribute("aria-pressed", String(ch.dataset.filtro === cat)));
     const vazio = $("#vitrine-vazio"); if (vazio) vazio.hidden = n > 0;
     const st = $("#vitrine-status"); if (st) st.textContent = `${n} ${n === 1 ? "peça" : "peças"} exibida${n === 1 ? "" : "s"}`;
+    ajustarGrade();
     if (rolar) vitrine.scrollIntoView({ behavior: reduzir || imediato ? "instant" : "smooth", block: "start" });
     if (cat !== "todos") track("select_category", { categoria: cat });
   };
@@ -119,6 +138,40 @@
     track("view_item_list", { item_list_name: "vitrine", items: CAT.map(p => itemGA(p)) });
   }
 
+  /* régua: no celular, começa mostrando a peça da página */
+  $$(".escala .rolagem").forEach(r => {
+    const a = $(".atual", r);
+    if (a && r.scrollWidth > r.clientWidth) r.scrollLeft = a.offsetLeft + a.offsetWidth / 2 - r.clientWidth / 2;
+  });
+
+  /* chaveiro com nome: prévia ilustrativa + mensagem do WhatsApp */
+  const chav = $("[data-chaveiro]");
+  if (chav) {
+    const nome = $("#chav-nome", chav), g = $(".g", chav), cta = $(".chav-form .btn", chav), msgPadrao = cta?.href;
+    const el = c => $(c, g);
+    const escuro = hex => "#" + hex.slice(1).match(/../g).map(x => Math.round(parseInt(x, 16) * .72).toString(16).padStart(2, "0")).join("");
+    const pintar = () => {
+      const txt = nome.value.trim() || "Nome";
+      const base = $("[name=chav-base]:checked", chav), letra = $("[name=chav-letra]:checked", chav);
+      const cb = base.dataset.hex, cl = letra.dataset.hex;
+      const L = 320, Y = 150;
+      [".b-s", ".b", ".l-s", ".l"].forEach(c => { el(c).textContent = txt; el(c).setAttribute("x", L); });
+      el(".b").setAttribute("y", Y + 42); el(".b-s").setAttribute("y", Y + 52); el(".l-s").setAttribute("y", Y + 42); el(".l").setAttribute("y", Y + 37);
+      const at = (c, o) => Object.entries(o).forEach(([k, v]) => el(c).setAttribute(k, v));
+      at(".b", { fill: cb, stroke: cb, "stroke-width": 44, "stroke-linejoin": "round" });
+      at(".b-s", { fill: escuro(cb), stroke: escuro(cb), "stroke-width": 44, "stroke-linejoin": "round" });
+      at(".l", { fill: cl }); at(".l-s", { fill: escuro(cl) });
+      const w = el(".l").getComputedTextLength(), cx = L - w / 2 - 42;
+      at(".aro", { cx, cy: Y, r: 34, fill: cb }); at(".aro-s", { cx, cy: Y + 10, r: 34, fill: escuro(cb) }); at(".furo", { cx, cy: Y, r: 15, fill: "#C4D9F5" });
+      const x0 = cx - 34, x1 = L + w / 2 + 22, k = Math.min(1.25, 600 / (x1 - x0));
+      g.setAttribute("transform", `translate(320 150) scale(${k}) translate(${-(x0 + x1) / 2} -150)`);
+      if (CFG.whatsapp && cta) cta.href = nome.value.trim() ? `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(
+        `Olá! Quero um chaveiro personalizado.\n\nNome: ${txt}\nCor da base: ${base.value}\nCor das letras: ${letra.value}\n\nPodem me passar o preço e o prazo?`)}` : msgPadrao;
+    };
+    chav.addEventListener("input", pintar); chav.addEventListener("change", pintar);
+    pintar(); document.fonts?.ready.then(pintar);
+  }
+
   /* ===== página de produto ===== */
   const PROD = lerJSON("produto");
   if (PROD) {
@@ -126,14 +179,14 @@
     track("view_item", { currency: "BRL", value: p.preco, items: [itemGA(p)] });
 
     /* galeria */
-    const trilho = $(".gal .trilho"), slides = $$(".gal .slide"), minis = $$(".gal .miniaturas button"), pontos = $$(".gal .pontos i");
-    const contador = $(".gal .contador b");
+    const trilho = $(".gal .trilho"), slides = $$(".gal .slide"), minis = $$(".gal .miniaturas button"), caixaMinis = $(".gal .miniaturas");
+    const contador = $(".trilho-caixa .contador b");
     const fotos = slides.filter(s => s.dataset.full);          // o zoom navega só pelas fotos (o vídeo fica fora)
     let atual = 0;
     const marcar = i => {
       atual = i;
       minis.forEach((m, k) => m.setAttribute("aria-current", String(k === i)));
-      pontos.forEach((d, k) => d.classList.toggle("on", k === i));
+      const m = minis[i]; if (m && caixaMinis) caixaMinis.scrollTo({ left: m.offsetLeft - caixaMinis.offsetLeft - caixaMinis.clientWidth / 2 + 38, behavior: reduzir ? "instant" : "smooth" });
       if (contador) contador.textContent = i + 1;
       slides.forEach((s, k) => { const v = $("video", s); if (v && k !== i && !v.paused) v.pause(); });
     };
@@ -143,6 +196,9 @@
       const i = Math.round(trilho.scrollLeft / trilho.clientWidth);
       if (i !== atual && slides[i]) marcar(i);
     }, { passive: true });
+
+    $(".trilho-caixa .ant")?.addEventListener("click", () => irPara((atual - 1 + slides.length) % slides.length));
+    $(".trilho-caixa .prox")?.addEventListener("click", () => irPara((atual + 1) % slides.length));
 
     /* zoom */
     const dlg = $("dialog.zoom");
@@ -165,10 +221,11 @@
     }
 
     /* quantidade, total e resumo */
-    const qIn = $("#qtd"), obs = $("#obs"), opc = $("#opcao");
+    const qIn = $("#qtd"), obs = $("#obs"), ops = $$("[name=opcao]");
+    const opcao = () => ops.find(o => o.checked)?.value || "";
     const qtd = () => Math.min(20, Math.max(1, parseInt(qIn?.value, 10) || 1));
     const montarResumo = () => {
-      const q = qtd(), op = opc ? opc.value : "padrão, como nas fotos";
+      const q = qtd(), op = opcao() || "padrão, como nas fotos";
       const linhas = [
         "Olá! Quero fazer um pedido na Kaevy3D.", "",
         `Produto: ${p.nome}`, `Cor/opção: ${op}`, `Quantidade: ${q}`, `Valor estimado: ${brl(p.preco * q)}`,
@@ -186,7 +243,8 @@
     };
     $$("[data-qtd]").forEach(b => b.addEventListener("click", () => { qIn.value = qtd() + Number(b.dataset.qtd); atualizar(); }));
     qIn?.addEventListener("input", atualizar); qIn?.addEventListener("change", atualizar);
-    obs?.addEventListener("input", atualizar); opc?.addEventListener("change", atualizar);
+    obs?.addEventListener("input", atualizar); 
+    ops.forEach(o => o.addEventListener("change", () => { atualizar(); const f = Number(o.dataset.foto); if (f >= 0) irPara(f); }));
     atualizar();
 
     /* pedido assistido */
@@ -211,7 +269,7 @@
     $$("[data-pedir-whats]").forEach(a => a.addEventListener("click", () =>
       track("generate_lead", { canal: "whatsapp", currency: "BRL", value: p.preco * qtd(), items: [itemGA(p, qtd())] })));
     $$("[data-add-sacola]").forEach(b => b.addEventListener("click", () => {
-      addSacola(p.id, qtd(), obs?.value.trim() || "", opc ? opc.value : "");
+      addSacola(p.id, qtd(), obs?.value.trim() || "", opcao());
       avisar("Adicionado à sacola."); abrirSacola();
     }));
 
@@ -229,7 +287,7 @@
         const noRodape = rodape && rodape.getBoundingClientRect().top < h - 40;      // não cobre o rodapé
         const sacolaAberta = document.querySelector(".sacola.aberta");
         const vis = ctaFora && !cobreGaleria && !noRodape && !sacolaAberta;
-        barra.classList.toggle("vis", vis); barra.setAttribute("aria-hidden", String(!vis));
+        barra.classList.toggle("vis", vis); barra.setAttribute("aria-hidden", String(!vis)); barra.inert = !vis;
       };
       addEventListener("scroll", conferir, { passive: true }); addEventListener("resize", conferir); conferir();
     }
@@ -245,8 +303,9 @@
     if (ex) { ex.qtd = Math.min(20, ex.qtd + qtd); if (obs) ex.obs = obs; } else l.push({ id, qtd, obs, opcao });
     gravar(l); renderSacola(); track("add_to_cart", { currency: "BRL", value: porId[id].preco * qtd, items: [itemGA(porId[id], qtd)] });
   }
-  function abrirSacola() { if (!sacolaEl) return; sacolaEl.classList.add("aberta"); veu.hidden = false; sacolaEl.querySelector("button")?.focus(); }
-  function fecharSacola() { if (!sacolaEl) return; sacolaEl.classList.remove("aberta"); if (veu) veu.hidden = true; }
+  let voltarFoco = null;
+  function abrirSacola() { if (!sacolaEl) return; voltarFoco = document.activeElement; sacolaEl.inert = false; sacolaEl.classList.add("aberta"); veu.hidden = false; sacolaEl.querySelector("button")?.focus(); }
+  function fecharSacola() { if (!sacolaEl || !sacolaEl.classList.contains("aberta")) return; sacolaEl.classList.remove("aberta"); sacolaEl.inert = true; if (veu) veu.hidden = true; voltarFoco?.focus?.({ preventScroll: true }); }
   function mensagemSacola(l) {
     const linhas = ["Olá! Quero fazer um pedido na Kaevy3D.", ""];
     let tot = 0;
@@ -263,13 +322,13 @@
     box.innerHTML = l.length ? "" : '<p class="mudo">Sua sacola está vazia.</p>';
     l.forEach((i, k) => {
       const p = porId[i.id]; const d = document.createElement("div"); d.className = "item";
-      d.innerHTML = `<img src="${p.thumb}.jpg" alt="" width="64" height="64"><div><b>${p.nome}</b><br><span class="mudo">${brl(p.preco)}${i.opcao ? " · " + i.opcao : ""}</span>
-        <div class="qtd" style="margin-top:6px"><button type="button" aria-label="Diminuir">−</button><input aria-label="Quantidade" type="number" min="1" max="20" value="${i.qtd}"><button type="button" aria-label="Aumentar">+</button></div></div>
-        <button type="button" class="btn btn-sec" style="min-height:40px;padding:0 10px" aria-label="Remover ${p.nome}">Remover</button>`;
+      d.innerHTML = `<img src="${p.thumb}.jpg" alt="" width="76" height="76"><div><b>${p.nome}</b><br><span class="mudo">${brl(p.preco)}${i.opcao ? ", " + i.opcao : ""}</span>
+        <div class="lin"><div class="qtd"><button type="button" aria-label="Diminuir">−</button><input aria-label="Quantidade" type="number" min="1" max="20" value="${i.qtd}"><button type="button" aria-label="Aumentar">+</button></div>
+        <button type="button" class="rem" aria-label="Remover ${p.nome}">Remover</button></div></div>`;
       const [menos, mais] = $$(".qtd button", d), inp = $("input", d);
       const set = v => { const ll = ler(); ll[k].qtd = Math.min(20, Math.max(1, v)); gravar(ll); renderSacola(); };
       menos.onclick = () => set(i.qtd - 1); mais.onclick = () => set(i.qtd + 1); inp.onchange = () => set(parseInt(inp.value, 10) || 1);
-      d.lastElementChild.onclick = () => { const ll = ler(); ll.splice(k, 1); gravar(ll); renderSacola(); track("remove_from_cart", { items: [itemGA(p, i.qtd)] }); };
+      $(".rem", d).onclick = () => { const ll = ler(); ll.splice(k, 1); gravar(ll); renderSacola(); track("remove_from_cart", { items: [itemGA(p, i.qtd)] }); };
       box.appendChild(d);
     });
     const { texto, tot } = mensagemSacola(l);
@@ -283,73 +342,22 @@
     $$(".sacola-btn").forEach(b => b.addEventListener("click", abrirSacola));
     $(".fechar-sacola", sacolaEl)?.addEventListener("click", fecharSacola);
     veu?.addEventListener("click", fecharSacola);
+    sacolaEl.inert = true;
+    $$("[data-add-rapido]").forEach(b => b.addEventListener("click", () => { addSacola(b.dataset.addRapido, 1, "", ""); abrirSacola(); }));
     renderSacola();
   }
 
-  /* ===== movimento ===== */
-  /* carrossel do topo (peças recortadas) */
-  const palco = $(".palco");
-  if (palco) {
-    const itens = $$(".palco-item", palco), pts = $$(".palco-pontos button", palco);
-    const TEMPO = 5000;
-    let i = 0, timer = null, pausado = false;
-    palco.style.setProperty("--palco-t", TEMPO + "ms");
-    const ir = (n, manual) => {
-      if (!itens.length) return;
-      const ant = itens[i];
-      i = (n + itens.length) % itens.length;
-      if (ant !== itens[i]) { ant.classList.add("saindo"); setTimeout(() => ant.classList.remove("saindo"), 700); }
-      itens.forEach((el, k) => { el.classList.toggle("ativo", k === i); el.tabIndex = k === i ? 0 : -1; });
-      pts.forEach((b, k) => { if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
-      palco.classList.remove("rodando"); void palco.offsetWidth;   // reinicia a barra de progresso
-      agendar();
-      if (manual) track("select_promotion", { promotion_name: "palco", items: [itemGA(porId[itens[i].dataset.select] || CAT[0])] });
-    };
-    const agendar = () => {
-      clearTimeout(timer);
-      if (reduzir || pausado || document.hidden || itens.length < 2) return;
-      palco.classList.add("rodando");
-      timer = setTimeout(() => ir(i + 1), TEMPO);
-    };
-    $(".palco-ant", palco)?.addEventListener("click", () => ir(i - 1, true));
-    $(".palco-prox", palco)?.addEventListener("click", () => ir(i + 1, true));
-    pts.forEach((b, k) => b.addEventListener("click", () => ir(k, true)));
-    const pausar = v => { pausado = v; if (v) { clearTimeout(timer); palco.classList.remove("rodando"); } else agendar(); };
-    palco.addEventListener("mouseenter", () => pausar(true));
-    palco.addEventListener("mouseleave", () => pausar(false));
-    palco.addEventListener("focusin", () => pausar(true));
-    palco.addEventListener("focusout", () => pausar(false));
-    document.addEventListener("visibilitychange", agendar);
-    let x0 = null, arrastou = false;
-    palco.addEventListener("pointerdown", e => { x0 = e.clientX; arrastou = false; }, { passive: true });
-    palco.addEventListener("pointerup", e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { arrastou = true; ir(i + (dx < 0 ? 1 : -1), true); } });
-    palco.addEventListener("click", e => { if (arrastou && e.target.closest(".palco-item")) { e.preventDefault(); arrastou = false; } }, true);
-    agendar();
+  /* ===== vídeos: tocam quando aparecem, com botão de pausar ===== */
+  const videos = $$(".reels video"), pausar = $("[data-pausar]");
+  let parado = reduzir;
+  const textoPausar = () => { if (pausar) { pausar.textContent = parado ? "Tocar vídeos" : "Pausar vídeos"; pausar.setAttribute("aria-pressed", String(parado)); } };
+  if (videos.length) {
+    const visiveis = new Set();
+    const aplicar = () => videos.forEach(v => { if (!parado && visiveis.has(v) && !document.hidden) v.play().catch(() => {}); else v.pause(); });
+    const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target)); aplicar(); }, { threshold: .35 });
+    videos.forEach(v => io.observe(v));
+    document.addEventListener("visibilitychange", aplicar);
+    pausar?.addEventListener("click", () => { parado = !parado; textoPausar(); aplicar(); });
+    textoPausar();
   }
-
-  /* revelação ao rolar + vídeos que tocam quando aparecem */
-  document.documentElement.classList.add("js-rv");
-  $$(".rv-grupo").forEach(g => [...g.children].forEach((c, k) => { c.classList.add("rv"); c.style.setProperty("--i", k % 4); }));
-  $$(".grade .card.rv").forEach((c, k) => c.style.setProperty("--i", k % 4));
-  $$(".sec-cab").forEach(c => c.classList.add("rv"));
-  const videos = $$(".reel video");
-  let agendado = false;
-  const conferirVisiveis = () => {
-    agendado = false;
-    const h = innerHeight;
-    $$(".rv:not(.in)").forEach(el => { const r = el.getBoundingClientRect(); if (r.top < h * 0.94 && r.bottom > 0) el.classList.add("in"); });
-    videos.forEach(v => {
-      const r = v.getBoundingClientRect(); const vis = r.top < h * 0.85 && r.bottom > h * 0.15;
-      if (vis && v.paused && !reduzir) { v.play().catch(() => {}); }
-      else if (!vis && !v.paused) v.pause();
-    });
-  };
-  const pedir = () => { if (!agendado) { agendado = true; setTimeout(conferirVisiveis, 50); } };
-  addEventListener("scroll", pedir, { passive: true }); addEventListener("resize", pedir); addEventListener("load", pedir);
-  conferirVisiveis();
-  setTimeout(conferirVisiveis, 400);
-  setTimeout(() => $$(".rv:not(.in)").forEach(el => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in"); }), 2500);
-  if (reduzir) videos.forEach(v => v.controls = true);
-  /* cards que reaparecem pelo filtro já entram visíveis */
-  chips.forEach(ch => ch.addEventListener("click", () => setTimeout(conferirVisiveis, 30)));
 })();

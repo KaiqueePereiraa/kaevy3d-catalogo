@@ -30,19 +30,20 @@ python3 -m http.server 8765 # testar em http://localhost:8765
 
 ## O que foi implementado
 
-- **Home (organizada para não repetir produtos):**
-  1. topo com carrossel de peças recortadas + "Explorar as peças" e "Falar no WhatsApp"
-  2. faixa rolando + barra de benefícios (única lista de benefícios)
-  3. **vitrine única** com os 7 produtos e filtros (link direto `?cat=colecionaveis#vitrine`), com a faixa "até X% mais barato que na nossa Shopee" no fim (percentual calculado sozinho)
-  4. "Feito pela Kaevy3D. Escolhido por você." + vídeos das peças
-  5. avaliações (só se houver reais), como comprar, FAQ e convite final só com texto e botões
-  - Cada produto aparece no máximo 1 vez por bloco: carrossel (5 com recorte), vitrine (todos) e vídeos (os que têm `reel`/`video`).
+- **Home:**
+  1. topo com a **régua**: peças lado a lado na mesma escala, com linhas de 10, 20 e 30 cm, nome, altura e preço. Na entrada, elas sobem camada por camada
+  2. **vitrine única** com filtros (link direto `?cat=colecionaveis#vitrine`), ordenação e botão "+" que coloca na sacola. Os cards grandes vêm de `vitrine_grande` e o build só usa a quantidade que fecha a grade sem buraco
+  3. personalizados, com prévia de chaveiro: nome e cores vão prontos na mensagem do WhatsApp
+  4. vídeos das peças em uma faixa, com botão de pausar
+  5. avaliações (só se houver reais), as duas formas de comprar (direto com retirada, ou Shopee/Mercado Livre) e dúvidas
 - **Página por produto:**
   - galeria com miniaturas, deslize, contador, zoom e vídeo opcional
   - preço direto, economia, 3 características principais
   - opções (só aparecem se houver variação real cadastrada), quantidade, observação opcional recolhida
-  - valor total estimado logo acima do botão "Pedir esta peça pelo WhatsApp"
+  - valor total estimado logo acima do botão "Pedir pelo WhatsApp"
   - disponibilidade, retirada e pagamento ("confirmados durante o atendimento" enquanto não houver dado real)
+  - links para receber em casa (Shopee e Mercado Livre)
+  - a peça na régua, ao lado das outras
   - produtos relacionados
   - barra fixa no celular (aparece quando o botão principal sai da tela; não cobre a galeria nem o rodapé)
 - **Políticas:** retirada, trocas e devoluções (CDC) e privacidade (LGPD).
@@ -94,7 +95,7 @@ python3 -m http.server 8765 # testar em http://localhost:8765
 2. Copie um produto existente em `produtos.json` e troque `id`, textos, `categoria`, `preco_manual`, `shopee` (ou `null`), `img` e `galeria`.
 3. Rode `python3 build.py --checar`, depois `python3 build.py`.
 
-**Campos do produto que aparecem na vitrine:** `nome`, `diferencial` (frase curta do card), `preco_manual`, `shopee`, primeira foto da `galeria`.
+**Campos do produto que aparecem na vitrine:** `nome`, tamanho (`altura_cm` ou `tamanho_card`), `preco_manual`, `shopee`, primeira foto da `galeria`.
 
 **Galeria:** a ordem de `galeria` é a ordem das fotos. Sugestão: frontal, lateral, detalhe do acabamento, foto mostrando tamanho, foto em uso/decoração. Use só fotos reais. Vídeo opcional: `"video": {"src": "img/p/<id>/video.mp4", "poster": "img/p/<id>/video-poster.jpg", "alt": "..."}` (MP4 H.264 sem áudio, ~540 px de largura, até ~2 MB).
 
@@ -102,11 +103,18 @@ python3 -m http.server 8765 # testar em http://localhost:8765
 
 **Pagamento:** `config.json > pagamentos_confirmados`, ex.: `["Pix", "dinheiro"]`. Vazio = "As condições de pagamento são confirmadas durante o atendimento."
 
-**Carrossel do topo (palco):** mostra automaticamente todo produto que tiver um recorte sem fundo em `img/recortes/<id>.webp` (+ `-500.webp`, `.png`, `-500.png`). Os recortes atuais foram feitos a partir das fotos/filmagens reais com o recorte de objeto do macOS (Vision). Para tirar um produto do palco, apague os arquivos dele dessa pasta.
+**Régua (topo da home e página do produto):** `config.json > regua_inicio` lista as peças do topo. Cada peça precisa de `altura_cm` em `produtos.json` e do recorte aparado em `img/escala/<id>.webp`. Para criar o recorte, veja `ferramentas/recorte.swift` e `ferramentas/escala.py`. A largura de cada uma sai da altura real, então o recorte não pode ter sobra nem estar cortado. `nome_regua` encurta o rótulo. Se a medida anunciada não é a altura do que aparece no recorte, use `regua_cm` (altura desenhada) e `regua_rotulo` (texto).
 
-**Vídeos (seção "Em movimento"):** aparecem os produtos com `video` (também vai para a galeria do produto) ou `reel` (só na home): `{"src": "img/p/<id>/video.mp4", "poster": "img/p/<id>/video-poster.jpg"}`. Tocam sem som só quando estão na tela.
+**Card da vitrine:** `tamanho_card` troca o texto do tamanho, `card_foto` escolhe outra foto da galeria (0 é a primeira) e `card_recorte: true` usa `img/recortes/<id>` sobre cor chapada.
 
-**Movimento:** faixa laranja rolando, revelação suave ao rolar, troca para a 2ª foto ao passar o mouse no card (desktop). Tudo desliga com "reduzir movimento" do sistema.
+**Receber em casa:** `shopee_url` e `ml_url` por produto. Só cadastre link de anúncio ativo. `config.json > mostrar_marketplaces: false` esconde todos de uma vez.
+
+**Observação sobre as fotos:** `nota_fotos` aparece abaixo da galeria.
+
+**Vídeos:** aparecem os produtos com `video` (também vai para a galeria do produto) ou `reel` (só na home). Na home toca `img/p/<id>/previa.mp4` (12 s, sem áudio, 432 px) quando existe, só quando está na tela:
+`ffmpeg -i video.mp4 -t 12 -an -c:v libx264 -crf 31 -vf "scale=432:-2,fps=24" -pix_fmt yuv420p -movflags +faststart previa.mp4`
+
+**Movimento:** entrada da régua, troca para a 2ª foto ao passar o mouse e vídeos. Tudo desliga com "reduzir movimento" do sistema.
 
 **Disponibilidade:** o padrão é `"a_confirmar"` ("Consulte a disponibilidade"). Não use selos de urgência nem estoque que não sejam reais.
 
@@ -121,7 +129,7 @@ python3 build.py
 git add -A && git commit -m "atualiza catálogo" && git push
 ```
 
-O GitHub Pages publica a branch `main` em 1 a 2 minutos. A tag `v1-catalogo-simples` guarda a versão anterior.
+O GitHub Pages publica a branch `main` em 1 a 2 minutos. As tags `v1-catalogo-simples` e `v2-antes-do-redesign-2026-12` guardam as versões anteriores.
 
 ## Pendências (dados que só o dono pode fornecer)
 
