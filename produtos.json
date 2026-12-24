@@ -918,6 +918,314 @@
       "ml_url": "https://produto.mercadolivre.com.br/MLB-5761734655",
       "vitrine_grande": 1,
       "nome_regua": "Jesus"
+    },
+    {
+      "id": "maquina-do-mal-cena-completa",
+      "_catalogo": "maquina-do-mal-dick-muttley-armadilha",
+      "nome": "Máquina do Mal com Dick Vigarista e Muttley",
+      "titulo": "Máquina do Mal com Dick Vigarista e Muttley — cena completa",
+      "categoria": "colecionaveis",
+      "ordem": 0.1,
+      "destaque": true,
+      "ativo": true,
+      "preco_manual": 429.9,
+      "shopee": null,
+      "img": "p/maquina-do-mal-cena-completa/01-frente.jpg",
+      "galeria": [
+        {
+          "src": "img/p/maquina-do-mal-cena-completa/01-frente",
+          "alt": "Cena completa impressa em 3D: Dick Vigarista, Muttley e a Máquina do Mal numa base com estrada, placa, detonador e dinamites"
+        },
+        {
+          "src": "img/p/maquina-do-mal-cena-completa/02-costas",
+          "alt": "Cena completa vista por trás, com o motor do carro, o cacto e as costas do Dick Vigarista e do Muttley"
+        },
+        {
+          "src": "img/p/maquina-do-mal-cena-completa/03-placa-desvio",
+          "alt": "Detalhe da placa de DESVIO na beira da estrada"
+        },
+        {
+          "src": "img/p/maquina-do-mal-cena-completa/04-detonador",
+          "alt": "Detalhe do detonador vermelho com o fio verde e uma pedra na terra"
+        },
+        {
+          "src": "img/p/maquina-do-mal-cena-completa/05-dinamites",
+          "alt": "Detalhe das dinamites vermelhas com cintas marrons"
+        },
+        {
+          "src": "img/p/maquina-do-mal-cena-completa/06-fundo-branco",
+          "alt": "Cena completa em fundo branco"
+        }
+      ],
+      "resumo": "Base de 28,5 × 25 cm · carro, Dick e Muttley",
+      "diferencial": "A corrida inteira numa base só.",
+      "headline": "A armadilha está pronta: carro, Dick Vigarista, Muttley, placa de desvio, detonador e dinamites, tudo numa base só.",
+      "descricao": "Dick Vigarista armou mais um plano e o Muttley já está rindo antes da hora. A cena traz a Máquina do Mal, os dois personagens, a placa de DESVIO, o cacto, as pedras, o detonador e as dinamites. Cada cor é uma peça impressa separada e colada no lugar, sem pintura. É a maior peça da Corrida Maluca aqui da loja, feita para ficar no centro da estante.",
+      "caracteristicas": [
+        "Base: 28,5 × 25 cm",
+        "Altura: cerca de 22 cm",
+        "Vem com: a Máquina do Mal, Dick Vigarista, Muttley, placa de DESVIO, cacto, pedras, detonador e dinamites",
+        "Cores: cada cor é uma peça colada no lugar, sem pintura",
+        "Material: PLA, com o fundo da base em PETG",
+        "Criação de fã, feita pela Kaevy3D",
+        "Peça de decoração e coleção, não é brinquedo"
+      ],
+      "selos": [],
+      "variacoes": [],
+      "disponibilidade": "a_confirmar",
+      "seo_description": "Máquina do Mal com Dick Vigarista e Muttley, da Corrida Maluca, impressa em 3D numa base de 28,5 × 25 cm. Compra direta com a Kaevy3D e retirada combinada em Serra–ES.",
+      "nota_fotos": "Fotos da peça impressa. O cenário do fundo é ilustrado e não acompanha.",
+      "palco": false,
+      "nome_curto": "Cena completa",
+      "altura_cm": 22,
+      "shopee_url": "",
+      "ml_url": "",
+      "tamanho_card": "Base de 28,5 × 25 cm",
+      "video": {
+        "src": "img/p/maquina-do-mal-cena-completa/video.mp4",
+        "poster": "img/p/maquina-do-mal-cena-completa/video-poster.jpg",
+        "alt": "Vídeo das cinco opções da Corrida Maluca, terminando na cena completa com a placa de DESVIO"
+      },
+      "vitrine_grande": 0.5,
+      "regua_so_na_propria": true,
+      "nome_regua": "Cena completa"
+    },
+    {
+      "id": "dick-vigarista-muttley-com-base",
+      "_catalogo": "dick-vigarista-muttley-diorama-22cm",
+      "nome": "Dick Vigarista e Muttley com base",
+      "titulo": "Dick Vigarista e Muttley com base — 22,5 cm",
+      "categoria": "colecionaveis",
+      "ordem": 0.2,
+      "destaque": true,
+      "ativo": true,
+      "preco_manual": 219.9,
+      "shopee": null,
+      "img": "p/dick-vigarista-muttley-com-base/01-frente.jpg",
+      "galeria": [
+        {
+          "src": "img/p/dick-vigarista-muttley-com-base/01-frente",
+          "alt": "Dick Vigarista e Muttley impressos em 3D numa base redonda de terra, com o detonador na frente"
+        },
+        {
+          "src": "img/p/dick-vigarista-muttley-com-base/02-lado",
+          "alt": "A dupla vista de lado, com o Muttley de mão no focinho segurando a risada"
+        },
+        {
+          "src": "img/p/dick-vigarista-muttley-com-base/03-costas",
+          "alt": "A dupla vista por trás, com as dinamites na base"
+        },
+        {
+          "src": "img/p/dick-vigarista-muttley-com-base/04-detalhe-muttley",
+          "alt": "Detalhe do rosto do Muttley na base"
+        },
+        {
+          "src": "img/p/dick-vigarista-muttley-com-base/05-fundo-branco",
+          "alt": "Dick Vigarista e Muttley com base em fundo branco"
+        }
+      ],
+      "resumo": "22,5 cm · base redonda de 16,7 cm",
+      "diferencial": "A dupla pronta para a estante.",
+      "headline": "A dupla de trapaceiros já montada na base, com o detonador e as dinamites a postos.",
+      "descricao": "Dick Vigarista confere o plano enquanto o Muttley segura a risada. Os dois vão numa base redonda de terra, com o detonador e as dinamites. Cada cor é uma peça impressa separada e colada no lugar, sem pintura.",
+      "caracteristicas": [
+        "Altura: 22,5 cm com a base",
+        "Base redonda: 16,7 cm de diâmetro",
+        "Vem com: Dick Vigarista, Muttley, detonador e dinamites (o carro não acompanha)",
+        "Cores: cada cor é uma peça colada no lugar, sem pintura",
+        "Material: PLA, impresso em 3D",
+        "Criação de fã, feita pela Kaevy3D",
+        "Peça de decoração e coleção, não é brinquedo"
+      ],
+      "selos": [],
+      "variacoes": [],
+      "disponibilidade": "a_confirmar",
+      "seo_description": "Dick Vigarista e Muttley, da Corrida Maluca, impressos em 3D numa base com detonador e dinamites, 22,5 cm. Compra direta com a Kaevy3D e retirada combinada em Serra–ES.",
+      "nota_fotos": "Fotos da peça impressa. O cenário do fundo é ilustrado e não acompanha.",
+      "palco": false,
+      "nome_curto": "Dick e Muttley",
+      "altura_cm": 22.5,
+      "shopee_url": "",
+      "ml_url": "",
+      "regua_so_na_propria": true,
+      "tamanho_card": "22,5 cm de altura",
+      "regua_rotulo": "22,5 cm"
+    },
+    {
+      "id": "maquina-do-mal",
+      "_catalogo": "maquina-do-mal-carro-28cm",
+      "nome": "Máquina do Mal, só o carro",
+      "titulo": "Máquina do Mal, só o carro — 28 cm",
+      "categoria": "colecionaveis",
+      "ordem": 0.3,
+      "destaque": true,
+      "ativo": true,
+      "preco_manual": 129.9,
+      "shopee": null,
+      "img": "p/maquina-do-mal/01-frente.jpg",
+      "galeria": [
+        {
+          "src": "img/p/maquina-do-mal/01-frente",
+          "alt": "Máquina do Mal impressa em 3D: carro azul com bico prata, bancos vermelhos e asa preta"
+        },
+        {
+          "src": "img/p/maquina-do-mal/02-lado",
+          "alt": "O outro lado da Máquina do Mal, com as rodas e o bico prata"
+        },
+        {
+          "src": "img/p/maquina-do-mal/03-cabine",
+          "alt": "Detalhe da cabine com os bancos vermelhos, o volante e o painel"
+        },
+        {
+          "src": "img/p/maquina-do-mal/04-escapamento",
+          "alt": "Detalhe do motor prata com os escapamentos pretos"
+        },
+        {
+          "src": "img/p/maquina-do-mal/05-fundo-branco",
+          "alt": "Máquina do Mal em fundo branco"
+        }
+      ],
+      "resumo": "28 cm de comprimento · carro vazio",
+      "diferencial": "O carro mais trapaceiro da corrida.",
+      "headline": "O carro do Dick Vigarista com 28 cm de comprimento, com bancos, volante e painel.",
+      "descricao": "A Máquina do Mal com bico prata, asa preta e o motor cheio de escapamentos. Dentro da cabine tem os dois bancos, o volante e o painel. Vai só o carro, vazio: os bonecos e a base não acompanham. Cada cor é uma peça impressa separada e colada no lugar, sem pintura.",
+      "caracteristicas": [
+        "Comprimento: 28 cm",
+        "Vem só o carro, vazio, sem os bonecos e sem base",
+        "Cabine com bancos, volante e painel",
+        "Cores: cada cor é uma peça colada no lugar, sem pintura",
+        "Material: PLA, impresso em 3D",
+        "Criação de fã, feita pela Kaevy3D",
+        "Peça de decoração e coleção, não é brinquedo"
+      ],
+      "selos": [],
+      "variacoes": [],
+      "disponibilidade": "a_confirmar",
+      "seo_description": "Máquina do Mal, o carro do Dick Vigarista na Corrida Maluca, impressa em 3D com 28 cm de comprimento. Compra direta com a Kaevy3D e retirada combinada em Serra–ES.",
+      "nota_fotos": "Fotos da peça impressa. O cenário do fundo é ilustrado e não acompanha.",
+      "palco": false,
+      "nome_curto": "Máquina do Mal",
+      "altura_cm": 28,
+      "shopee_url": "",
+      "ml_url": "",
+      "_altura_cm": "28 é o comprimento (serve só para a ordem 'Maior tamanho'). Não criar img/escala deste id sem medir a altura.",
+      "tamanho_card": "28 cm de comprimento"
+    },
+    {
+      "id": "dick-vigarista",
+      "_catalogo": "dick-vigarista-20cm-multipartes",
+      "nome": "Dick Vigarista",
+      "titulo": "Dick Vigarista — 20,5 cm",
+      "categoria": "colecionaveis",
+      "ordem": 0.4,
+      "destaque": true,
+      "ativo": true,
+      "preco_manual": 99.9,
+      "shopee": null,
+      "img": "p/dick-vigarista/01-frente.jpg",
+      "galeria": [
+        {
+          "src": "img/p/dick-vigarista/01-frente",
+          "alt": "Dick Vigarista impresso em 3D, de casaco azul e boné listrado, mexendo no bigode"
+        },
+        {
+          "src": "img/p/dick-vigarista/02-costas",
+          "alt": "Dick Vigarista visto de costas"
+        },
+        {
+          "src": "img/p/dick-vigarista/03-detalhe-rosto",
+          "alt": "Detalhe do rosto do Dick Vigarista, com os óculos no boné e o bigode"
+        },
+        {
+          "src": "img/p/dick-vigarista/04-fundo-branco",
+          "alt": "Dick Vigarista em fundo branco"
+        }
+      ],
+      "resumo": "20,5 cm · fica em pé sozinho",
+      "diferencial": "Pronto para o próximo plano.",
+      "headline": "Com a mão no bigode e a cara de quem já pensou na próxima trapaça.",
+      "descricao": "Dick Vigarista de casaco azul, luvas vermelhas e boné listrado, na pose de quem está armando alguma coisa. Vai sem base e fica em pé sozinho. Cada cor é uma peça impressa separada e colada no lugar, sem pintura.",
+      "caracteristicas": [
+        "Altura: 20,5 cm",
+        "Vem só o Dick Vigarista, sem base: ele fica em pé sozinho",
+        "Cores: cada cor é uma peça colada no lugar, sem pintura",
+        "Material: PLA, impresso em 3D",
+        "Criação de fã, feita pela Kaevy3D",
+        "Peça de decoração e coleção, não é brinquedo"
+      ],
+      "selos": [],
+      "variacoes": [],
+      "disponibilidade": "a_confirmar",
+      "seo_description": "Dick Vigarista, da Corrida Maluca, impresso em 3D com 20,5 cm, sem base e em pé sozinho. Compra direta com a Kaevy3D e retirada combinada em Serra–ES.",
+      "nota_fotos": "Fotos da peça impressa. O cenário do fundo é ilustrado e não acompanha.",
+      "palco": false,
+      "nome_curto": "Dick Vigarista",
+      "altura_cm": 20.5,
+      "shopee_url": "",
+      "ml_url": "",
+      "regua_so_na_propria": true,
+      "tamanho_card": "20,5 cm de altura",
+      "regua_rotulo": "20,5 cm"
+    },
+    {
+      "id": "muttley-11cm",
+      "_catalogo": "muttley-11cm-multipartes",
+      "nome": "Muttley pequeno",
+      "titulo": "Muttley pequeno — 11 cm",
+      "categoria": "colecionaveis",
+      "ordem": 0.5,
+      "destaque": true,
+      "ativo": true,
+      "preco_manual": 49.9,
+      "shopee": null,
+      "img": "p/muttley-11cm/01-frente.jpg",
+      "galeria": [
+        {
+          "src": "img/p/muttley-11cm/01-frente",
+          "alt": "Muttley de 11 cm impresso em 3D, com a mão no focinho segurando a risada"
+        },
+        {
+          "src": "img/p/muttley-11cm/02-lado",
+          "alt": "Muttley de 11 cm visto de lado, com a coleira vermelha"
+        },
+        {
+          "src": "img/p/muttley-11cm/03-de-frente",
+          "alt": "Muttley de 11 cm olhando de frente"
+        },
+        {
+          "src": "img/p/muttley-11cm/04-detalhe-rosto",
+          "alt": "Detalhe do rosto do Muttley"
+        },
+        {
+          "src": "img/p/muttley-11cm/05-fundo-branco",
+          "alt": "Muttley de 11 cm em fundo branco"
+        }
+      ],
+      "resumo": "11 cm · na escala do Dick de 20,5 cm",
+      "diferencial": "A risadinha que todo mundo conhece.",
+      "headline": "Com a mão no focinho, segurando a risada de quem já sabe que o plano vai dar errado.",
+      "descricao": "O Muttley de 11 cm é feito na mesma escala do Dick Vigarista de 20,5 cm, então os dois combinam lado a lado na estante. Vai só o Muttley, sem base. Cada cor é uma peça impressa separada e colada no lugar, sem pintura. Se preferir maior, temos também o de 15 cm.",
+      "caracteristicas": [
+        "Altura: 11 cm",
+        "Vem só o Muttley, sem base",
+        "Mesma escala do Dick Vigarista de 20,5 cm",
+        "Cores: cada cor é uma peça colada no lugar, sem pintura",
+        "Material: PLA, impresso em 3D",
+        "Criação de fã, feita pela Kaevy3D",
+        "Peça de decoração e coleção, não é brinquedo"
+      ],
+      "selos": [],
+      "variacoes": [],
+      "disponibilidade": "a_confirmar",
+      "seo_description": "Muttley de 11 cm, da Corrida Maluca, impresso em 3D, na mesma escala do Dick Vigarista de 20,5 cm. Compra direta com a Kaevy3D e retirada combinada em Serra–ES.",
+      "nota_fotos": "Fotos da peça impressa. O cenário do fundo é ilustrado e não acompanha.",
+      "palco": false,
+      "nome_curto": "Muttley pequeno",
+      "altura_cm": 11,
+      "shopee_url": "",
+      "ml_url": "",
+      "regua_so_na_propria": true,
+      "nome_regua": "Muttley"
     }
   ]
 }

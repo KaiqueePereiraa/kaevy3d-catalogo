@@ -270,6 +270,14 @@ def na_regua(p):
     return bool(p.get("altura_cm")) and p["id"] in MEDIDAS
 
 
+def regua_do_produto(p):
+    """Peças da régua na página do produto. Quem tem regua_so_na_propria não entra na régua das outras,
+    e na própria página usa a lista curta da capa: com todas juntas os nomes se sobrepõem."""
+    so_minha = lambda q: q.get("regua_so_na_propria")
+    return [q for q in PRODS if na_regua(q) and (
+        q["id"] == p["id"] or (not so_minha(q) and (not so_minha(p) or q["id"] in CFG["regua_inicio"])))]
+
+
 def regua(pre, prods, atual=None, anima=False):
     """Peças lado a lado, na mesma escala. A largura de cada uma sai da altura real (altura_cm) e do recorte."""
     # regua_cm: altura do que aparece no recorte, quando a medida anunciada é de outra parte (ex.: sepulcro sem a cruz)
@@ -601,7 +609,7 @@ def produto(p):
     if na_regua(p):
         escala_sec = f'''<section class="sec escala-sec" aria-labelledby="t-esc"><div class="wrap">
   <h2 id="t-esc">{esc(curto(p))} perto das outras peças</h2><p>Todas na mesma escala. {"Esta mede " + p["regua_rotulo"] if p.get("regua_rotulo") else "Esta tem " + str(p["altura_cm"]) + " cm de altura"}.</p>
-  {regua(pre, [q for q in PRODS if na_regua(q)], atual=p["id"])}</div></section>'''
+  {regua(pre, regua_do_produto(p), atual=p["id"])}</div></section>'''
     corpo = f'''<div class="wrap">
   <nav class="migalha" aria-label="Você está em"><a href="{pre}">Início</a><span>/</span><a href="{pre}?cat={p["categoria"]}#vitrine">{esc(CATS[p["categoria"]]["nome"])}</a><span>/</span><span aria-current="page">{esc(p["nome"])}</span></nav>
   <div class="pp">

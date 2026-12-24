@@ -107,7 +107,7 @@ html:not(.pronto) *,html:not(.pronto) *::before,html:not(.pronto) *::after{trans
 .marcas em{position:absolute;right:0;bottom:3px;font:700 14px/1 var(--fonte);font-style:normal;color:#2A4A75}
 .anima .marcas i[style*="30"]{left:66%}
 @media (hover:hover){.escala a.alvo:hover img{transform:scale(1.045)}.escala a.alvo:hover b{text-decoration:underline;text-decoration-thickness:2px}}
-@media (min-width:900px) and (max-width:1239px){.escala .rot{font-size:13px;letter-spacing:-.01em}}
+@media (min-width:900px) and (max-width:1239px){.escala-in{--vao:25px}.escala .rot{font-size:13px;letter-spacing:-.01em}}
 @media (min-width:900px){.topo .escala-in{margin-top:calc(var(--u) * -7)}}
 /* entrada: a peça sobe camada por camada, na mesma velocidade para todas */
 @media (prefers-reduced-motion:no-preference){
