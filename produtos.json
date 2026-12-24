@@ -979,7 +979,7 @@
       "nome_curto": "Cena completa",
       "altura_cm": 22,
       "shopee_url": "https://shopee.com.br/product/328641179/58226269454",
-      "ml_url": "https://produto.mercadolivre.com.br/MLB-5768364287",
+      "ml_url": "",
       "tamanho_card": "Base de 28,5 × 25 cm",
       "video": {
         "src": "img/p/maquina-do-mal-cena-completa/video.mp4",
@@ -1046,7 +1046,7 @@
       "nome_curto": "Dick e Muttley",
       "altura_cm": 22.5,
       "shopee_url": "https://shopee.com.br/product/328641179/58226269454",
-      "ml_url": "https://produto.mercadolivre.com.br/MLB-5768214273",
+      "ml_url": "",
       "regua_so_na_propria": true,
       "tamanho_card": "22,5 cm de altura",
       "regua_rotulo": "22,5 cm"
@@ -1107,7 +1107,7 @@
       "nome_curto": "Máquina do Mal",
       "altura_cm": 28,
       "shopee_url": "https://shopee.com.br/product/328641179/58226269454",
-      "ml_url": "https://produto.mercadolivre.com.br/MLB-5768214271",
+      "ml_url": "",
       "_altura_cm": "28 é o comprimento (serve só para a ordem 'Maior tamanho'). Não criar img/escala deste id sem medir a altura.",
       "tamanho_card": "28 cm de comprimento"
     },
@@ -1162,7 +1162,7 @@
       "nome_curto": "Dick Vigarista",
       "altura_cm": 20.5,
       "shopee_url": "https://shopee.com.br/product/328641179/58226269454",
-      "ml_url": "https://produto.mercadolivre.com.br/MLB-5768226357",
+      "ml_url": "",
       "regua_so_na_propria": true,
       "tamanho_card": "20,5 cm de altura",
       "regua_rotulo": "20,5 cm"
@@ -1223,7 +1223,7 @@
       "nome_curto": "Muttley pequeno",
       "altura_cm": 11,
       "shopee_url": "https://shopee.com.br/product/328641179/58226269528",
-      "ml_url": "https://produto.mercadolivre.com.br/MLB-5768214275",
+      "ml_url": "",
       "regua_so_na_propria": true,
       "nome_regua": "Muttley"
     }
