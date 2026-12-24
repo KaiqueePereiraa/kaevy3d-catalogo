@@ -62,6 +62,10 @@ for p in sorted(DADOS["produtos"], key=lambda x: x.get("ordem", 99)):
         for suf in (".jpg", ".webp", "-600.jpg", "-600.webp"):
             if not (RAIZ / (g["src"] + suf)).exists():
                 erros.append(f"{p['id']}: imagem não encontrada {g['src']}{suf}")
+    if p.get("card_vertical"):
+        for suf in (".jpg", ".webp", "-600.jpg", "-600.webp"):
+            if not (RAIZ / (p["card_vertical"] + suf)).exists():
+                erros.append(f"{p['id']}: imagem não encontrada {p['card_vertical']}{suf}")
     v = p.get("video")
     if v:
         for k in ("src", "poster"):
@@ -317,6 +321,12 @@ def card(p, pre, grande=False):
         g = p["galeria"][k]
         g2 = p["galeria"][1 if k == 0 else 0] if len(p["galeria"]) > 1 else None
         foto = pic(pre, g["src"], g["alt"], sizes)
+        cv = p.get("card_vertical")
+        if grande and cv:          # no computador o card grande é vertical: usa a versão 3:4 da mesma foto
+            v = pre + cv
+            foto = foto.replace("<picture>", "<picture>" + "".join(
+                f'<source media="(min-width:900px)" type="image/{t}" srcset="{v}-600.{e} 600w, {v}.{e} 1200w" sizes="50vw">'
+                for t, e in (("webp", "webp"), ("jpeg", "jpg"))), 1)
         foto2 = f'<span class="ft2">{pic(pre, g2["src"], "", sizes)}</span>' if g2 else ""
     de = f'<span class="de"><s>{brl(p["shopee"])}</s> na Shopee</span>' if p["eco"] else ""
     tem_op = any(v.get("opcoes") for v in p.get("variacoes") or [])

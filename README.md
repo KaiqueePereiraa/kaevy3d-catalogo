@@ -32,7 +32,7 @@ python3 -m http.server 8765 # testar em http://localhost:8765
 
 - **Home:**
   1. topo com a **régua**: peças lado a lado na mesma escala, com linhas de 10, 20 e 30 cm, nome, altura e preço. Na entrada, elas sobem camada por camada
-  2. **vitrine única** com filtros (link direto `?cat=colecionaveis#vitrine`), ordenação e botão "+" que coloca na sacola. Os cards grandes vêm de `vitrine_grande` e o build só usa a quantidade que fecha a grade sem buraco
+  2. **vitrine única** com filtros (link direto `?cat=colecionaveis#vitrine`), ordenação e botão "+" que coloca na sacola. Os cards grandes vêm de `vitrine_grande` e o build só usa a quantidade que fecha a grade sem buraco (`card_vertical` = versão 3:4 da foto para o card grande no computador, opcional)
   3. personalizados, com prévia de chaveiro: nome e cores vão prontos na mensagem do WhatsApp
   4. vídeos das peças em uma faixa, com botão de pausar
   5. avaliações (só se houver reais), as duas formas de comprar (direto com retirada, ou Shopee/Mercado Livre) e dúvidas

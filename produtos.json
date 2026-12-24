@@ -930,12 +930,9 @@
       "ativo": true,
       "preco_manual": 429.9,
       "shopee": 499.9,
-      "img": "p/maquina-do-mal-cena-completa/01-frente.jpg",
+      "img": "p/maquina-do-mal-cena-completa/07-frente-rostos.jpg",
+      "card_vertical": "img/p/maquina-do-mal-cena-completa/07-frente-vertical",
       "galeria": [
-        {
-          "src": "img/p/maquina-do-mal-cena-completa/01-frente",
-          "alt": "Cena completa impressa em 3D: Dick Vigarista, Muttley e a Máquina do Mal numa base com estrada, placa, detonador e dinamites"
-        },
         {
           "src": "img/p/maquina-do-mal-cena-completa/07-frente-rostos",
           "alt": "A cena vista de frente, com o rosto do Dick Vigarista e a risada do Muttley, o carro atrás e as dinamites na estrada"
@@ -943,6 +940,10 @@
         {
           "src": "img/p/maquina-do-mal-cena-completa/08-dick-de-perto",
           "alt": "Dick Vigarista de perto, enrolando o bigode, ao lado do Muttley"
+        },
+        {
+          "src": "img/p/maquina-do-mal-cena-completa/01-frente",
+          "alt": "Cena completa impressa em 3D: Dick Vigarista, Muttley e a Máquina do Mal numa base com estrada, placa, detonador e dinamites"
         },
         {
           "src": "img/p/maquina-do-mal-cena-completa/02-costas",
