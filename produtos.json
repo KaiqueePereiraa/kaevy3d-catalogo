@@ -930,20 +930,24 @@
       "ativo": true,
       "preco_manual": 429.9,
       "shopee": 499.9,
-      "img": "p/maquina-do-mal-cena-completa/07-frente-rostos.jpg",
-      "card_vertical": "img/p/maquina-do-mal-cena-completa/07-frente-vertical",
+      "img": "p/maquina-do-mal-cena-completa/09-de-cima.jpg",
+      "card_vertical": "img/p/maquina-do-mal-cena-completa/09-vertical",
       "galeria": [
         {
-          "src": "img/p/maquina-do-mal-cena-completa/07-frente-rostos",
+          "src": "img/p/maquina-do-mal-cena-completa/09-de-cima",
+          "alt": "Cena completa impressa em 3D vista de cima: Dick Vigarista, Muttley, a Máquina do Mal, a placa, o detonador e as dinamites na estrada"
+        },
+        {
+          "src": "img/p/maquina-do-mal-cena-completa/10-de-frente",
           "alt": "A cena vista de frente, com o rosto do Dick Vigarista e a risada do Muttley, o carro atrás e as dinamites na estrada"
+        },
+        {
+          "src": "img/p/maquina-do-mal-cena-completa/11-outro-angulo",
+          "alt": "A cena por outro ângulo, com o carro inteiro atrás dos personagens"
         },
         {
           "src": "img/p/maquina-do-mal-cena-completa/08-dick-de-perto",
           "alt": "Dick Vigarista de perto, enrolando o bigode, ao lado do Muttley"
-        },
-        {
-          "src": "img/p/maquina-do-mal-cena-completa/01-frente",
-          "alt": "Cena completa impressa em 3D: Dick Vigarista, Muttley e a Máquina do Mal numa base com estrada, placa, detonador e dinamites"
         },
         {
           "src": "img/p/maquina-do-mal-cena-completa/02-costas",
@@ -962,7 +966,7 @@
           "alt": "Detalhe das dinamites vermelhas com cintas marrons"
         },
         {
-          "src": "img/p/maquina-do-mal-cena-completa/06-fundo-branco",
+          "src": "img/p/maquina-do-mal-cena-completa/12-fundo-branco",
           "alt": "Cena completa em fundo branco"
         }
       ],
@@ -1011,11 +1015,19 @@
       "ativo": true,
       "preco_manual": 219.9,
       "shopee": 299.9,
-      "img": "p/dick-vigarista-muttley-com-base/01-frente.jpg",
+      "img": "p/dick-vigarista-muttley-com-base/06-de-frente.jpg",
       "galeria": [
         {
-          "src": "img/p/dick-vigarista-muttley-com-base/01-frente",
-          "alt": "Dick Vigarista e Muttley impressos em 3D numa base redonda de terra, com o detonador na frente"
+          "src": "img/p/dick-vigarista-muttley-com-base/06-de-frente",
+          "alt": "Dick Vigarista e Muttley impressos em 3D na base redonda de terra, vistos de frente, com o detonador ligado às dinamites pelos fios verdes"
+        },
+        {
+          "src": "img/p/dick-vigarista-muttley-com-base/07-de-lado",
+          "alt": "A dupla vista de lado, com o Dick Vigarista curvado mexendo no bigode"
+        },
+        {
+          "src": "img/p/dick-vigarista-muttley-com-base/08-de-lado-2",
+          "alt": "A dupla na base, com o detonador vermelho na frente e as dinamites atrás"
         },
         {
           "src": "img/p/dick-vigarista-muttley-com-base/02-lado",
@@ -1030,7 +1042,7 @@
           "alt": "Detalhe do rosto do Muttley na base"
         },
         {
-          "src": "img/p/dick-vigarista-muttley-com-base/05-fundo-branco",
+          "src": "img/p/dick-vigarista-muttley-com-base/09-fundo-branco",
           "alt": "Dick Vigarista e Muttley com base em fundo branco"
         }
       ],
