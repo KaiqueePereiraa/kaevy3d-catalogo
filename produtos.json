@@ -1249,6 +1249,71 @@
       "ml_url": "https://produto.mercadolivre.com.br/MLB-5768345049",
       "regua_so_na_propria": true,
       "nome_regua": "Muttley"
+    },
+    {
+      "id": "porta-escovas-capivaras",
+      "nome": "Porta-escovas Casal de Capivaras",
+      "titulo": "Porta-escovas Casal de Capivaras — 2 peças que se abraçam",
+      "categoria": "utilidades",
+      "ordem": 0.6,
+      "destaque": true,
+      "ativo": true,
+      "preco_manual": 54.0,
+      "shopee": 79.9,
+      "img": "p/porta-escovas-capivaras/01-no-banheiro.jpg",
+      "galeria": [
+        {
+          "src": "img/p/porta-escovas-capivaras/01-no-banheiro",
+          "alt": "Duas capivaras cor creme abraçadas, impressas em 3D, cada uma segurando uma escova de dentes sobre a pia"
+        },
+        {
+          "src": "img/p/porta-escovas-capivaras/02-de-perto",
+          "alt": "De perto, as duas capivaras com as mãozinhas marrons encaixadas no abraço, uma com lacinho rosa"
+        },
+        {
+          "src": "img/p/porta-escovas-capivaras/03-duas-pecas",
+          "alt": "As duas capivaras separadas, cada uma com a sua escova"
+        },
+        {
+          "src": "img/p/porta-escovas-capivaras/04-furo-embaixo",
+          "alt": "Fundo de uma das capivaras, com o furo e os canais por onde a água escorre"
+        },
+        {
+          "src": "img/p/porta-escovas-capivaras/05-fundo-branco",
+          "alt": "Casal de capivaras porta-escovas em fundo branco"
+        },
+        {
+          "src": "img/p/porta-escovas-capivaras/06-medidas",
+          "alt": "Casal de capivaras com as medidas: 9,9 cm de largura e 6,2 cm de altura"
+        }
+      ],
+      "resumo": "2 capivaras · 1 escova em cada · 9,9 cm juntas",
+      "diferencial": "O abraço mais fofo da sua pia.",
+      "headline": "Duas capivaras que se encaixam num abraço e guardam uma escova cada.",
+      "descricao": "São duas peças separadas, uma com lacinho rosa e outra sem. Dá para deixar as duas juntinhas, abraçadas, ou cada uma no seu canto. Cada capivara guarda uma escova de dentes manual e tem um furo no fundo, com canais na base, para a água escorrer. As escovas das fotos não acompanham. Feito sob encomenda, com prazo combinado pelo WhatsApp.",
+      "caracteristicas": [
+        "Vêm as 2 capivaras: uma com lacinho e uma sem",
+        "Tamanho das duas juntas: aprox. 9,9 cm de largura × 6,2 cm de altura",
+        "Furo no fundo e canais na base para a água escorrer",
+        "1 escova de dentes manual em cada (não acompanham)",
+        "Cores: corpo creme, com orelhas, focinho e mãozinhas em marrom",
+        "Material: PLA, impresso em 3D",
+        "Lave com água fria ou morna, nunca quente"
+      ],
+      "selos": [],
+      "variacoes": [],
+      "disponibilidade": "a_confirmar",
+      "seo_description": "Porta-escovas de dentes com um casal de capivaras que se abraça, impresso em 3D, com furo para a água escorrer. Compra direta com a Kaevy3D e retirada combinada em Serra–ES.",
+      "nota_fotos": "Fotos da peça impressa, com o fundo ilustrado e a cor ajustada para a versão creme. As escovas não acompanham.",
+      "palco": false,
+      "nome_curto": "Casal de Capivaras",
+      "tamanho_card": "9,9 cm de largura, abraçadas",
+      "video": {
+        "src": "img/p/porta-escovas-capivaras/video.mp4",
+        "poster": "img/p/porta-escovas-capivaras/video-poster.jpg",
+        "alt": "Vídeo do casal de capivaras porta-escovas: as duas se abraçam, se separam e mostram o furo por onde a água escorre"
+      },
+      "vitrine_grande": 0.7
     }
   ]
 }
