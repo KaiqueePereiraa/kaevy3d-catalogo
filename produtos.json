@@ -94,31 +94,35 @@
       "ativo": true,
       "preco_manual": 89.9,
       "shopee": null,
-      "img": "p/vegeta-ssj4/01-corpo-inteiro.jpg",
+      "img": "p/vegeta-ssj4/01-de-frente.jpg",
       "galeria": [
         {
-          "src": "img/p/vegeta-ssj4/01-corpo-inteiro",
-          "alt": "Vegeta Super Saiyajin 4 impresso em 3D, de corpo inteiro, com cabelo preto comprido e calça azul"
+          "src": "img/p/vegeta-ssj4/01-de-frente",
+          "alt": "Vegeta Super Saiyajin 4 impresso em 3D, de frente e de corpo inteiro, com cabelo preto comprido e calça azul"
         },
         {
           "src": "img/p/vegeta-ssj4/02-rosto",
           "alt": "Detalhe do rosto do Vegeta Super Saiyajin 4, de cara fechada"
         },
         {
-          "src": "img/p/vegeta-ssj4/03-lado-rabo",
+          "src": "img/p/vegeta-ssj4/03-de-lado",
+          "alt": "Vegeta Super Saiyajin 4 virado de lado"
+        },
+        {
+          "src": "img/p/vegeta-ssj4/04-lado-rabo",
           "alt": "Vegeta Super Saiyajin 4 de lado, com o rabo vermelho com textura de pelo"
         },
         {
-          "src": "img/p/vegeta-ssj4/04-cabelo-costas",
+          "src": "img/p/vegeta-ssj4/05-cabelo-costas",
           "alt": "Cabelo do Vegeta Super Saiyajin 4 visto de trás"
         },
         {
-          "src": "img/p/vegeta-ssj4/05-cinto-botas",
+          "src": "img/p/vegeta-ssj4/06-cinto-botas",
           "alt": "Detalhe do cinto com fivela amarela e das botas brancas com ponta amarela"
         },
         {
-          "src": "img/p/vegeta-ssj4/06-fundo-branco",
-          "alt": "Vegeta Super Saiyajin 4 em fundo branco"
+          "src": "img/p/vegeta-ssj4/07-fundo-branco",
+          "alt": "Vegeta Super Saiyajin 4 de frente em fundo branco"
         }
       ],
       "resumo": "22 cm · Dragon Ball GT",
