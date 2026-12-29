@@ -93,7 +93,7 @@
       "destaque": true,
       "ativo": true,
       "preco_manual": 89.9,
-      "shopee": null,
+      "shopee": 122.84,
       "img": "p/vegeta-ssj4/01-de-frente.jpg",
       "galeria": [
         {
@@ -155,7 +155,8 @@
         "src": "img/p/vegeta-ssj4/video.mp4",
         "poster": "img/p/vegeta-ssj4/video-poster.jpg",
         "alt": "Vídeo do Vegeta Super Saiyajin 4 girando na mão, visto de frente, de lado e de costas"
-      }
+      },
+      "shopee_url": "https://shopee.com.br/product/328641179/58276587667"
     },
     {
       "id": "muttley-15cm",
