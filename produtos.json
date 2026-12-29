@@ -85,6 +85,66 @@
       "ml_url": "https://produto.mercadolivre.com.br/MLB-7941406770"
     },
     {
+      "id": "vegeta-ssj4",
+      "nome": "Vegeta Super Saiyajin 4",
+      "titulo": "Vegeta Super Saiyajin 4 — 22 cm",
+      "categoria": "colecionaveis",
+      "ordem": 1.1,
+      "destaque": true,
+      "ativo": true,
+      "preco_manual": 89.9,
+      "shopee": null,
+      "img": "p/vegeta-ssj4/01-corpo-inteiro.jpg",
+      "galeria": [
+        {
+          "src": "img/p/vegeta-ssj4/01-corpo-inteiro",
+          "alt": "Vegeta Super Saiyajin 4 impresso em 3D, de corpo inteiro, com cabelo preto comprido e calça azul"
+        },
+        {
+          "src": "img/p/vegeta-ssj4/02-rosto",
+          "alt": "Detalhe do rosto do Vegeta Super Saiyajin 4, de cara fechada"
+        },
+        {
+          "src": "img/p/vegeta-ssj4/03-lado-rabo",
+          "alt": "Vegeta Super Saiyajin 4 de lado, com o rabo vermelho com textura de pelo"
+        },
+        {
+          "src": "img/p/vegeta-ssj4/04-cabelo-costas",
+          "alt": "Cabelo do Vegeta Super Saiyajin 4 visto de trás"
+        },
+        {
+          "src": "img/p/vegeta-ssj4/05-cinto-botas",
+          "alt": "Detalhe do cinto com fivela amarela e das botas brancas com ponta amarela"
+        },
+        {
+          "src": "img/p/vegeta-ssj4/06-fundo-branco",
+          "alt": "Vegeta Super Saiyajin 4 em fundo branco"
+        }
+      ],
+      "resumo": "22 cm · Dragon Ball GT",
+      "diferencial": "Cara de poucos amigos e cabelo cheio de pontas.",
+      "headline": "O príncipe dos saiyajins na transformação de Dragon Ball GT, de cara fechada como sempre.",
+      "descricao": "Vegeta Super Saiyajin 4 com 22 cm de altura, cabelo preto que desce pelas costas e textura de pelo nos braços e no rabo. As peças são impressas separadas, em várias cores, e coladas à mão. Vai sem base: o pedestal e o fundo das fotos são só cenário.",
+      "caracteristicas": [
+        "Altura: 22 cm",
+        "Vem só o boneco, já montado, sem base",
+        "Braços e rabo vermelhos com textura de pelo",
+        "Material: PLA, impresso em 3D",
+        "Criação de fã, feita pela Kaevy3D",
+        "Peça de decoração e coleção, não é brinquedo"
+      ],
+      "selos": [],
+      "variacoes": [],
+      "disponibilidade": "a_confirmar",
+      "seo_description": "Vegeta Super Saiyajin 4 (Dragon Ball GT) de 22 cm impresso em 3D. Compra direta com a Kaevy3D e retirada combinada em Serra–ES.",
+      "nota_fotos": "Fotos da peça impressa. O pedestal e o fundo são ilustrados e não acompanham.",
+      "palco": false,
+      "nome_curto": "Vegeta",
+      "altura_cm": 22,
+      "tamanho_card": "22 cm de altura",
+      "ml_url": "https://produto.mercadolivre.com.br/MLB-8262648946"
+    },
+    {
       "id": "muttley-15cm",
       "nome": "Muttley",
       "titulo": "Muttley — 15 cm",
