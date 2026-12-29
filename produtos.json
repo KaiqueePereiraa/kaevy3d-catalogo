@@ -105,6 +105,10 @@
           "alt": "Detalhe do rosto do Vegeta Super Saiyajin 4, de cara fechada"
         },
         {
+          "src": "img/p/vegeta-ssj4/08-na-mao",
+          "alt": "Vegeta Super Saiyajin 4 de 22 cm seguro na mão, com o rabo vermelho aparecendo"
+        },
+        {
           "src": "img/p/vegeta-ssj4/03-de-lado",
           "alt": "Vegeta Super Saiyajin 4 virado de lado"
         },
@@ -146,7 +150,12 @@
       "nome_curto": "Vegeta",
       "altura_cm": 22,
       "tamanho_card": "22 cm de altura",
-      "ml_url": "https://produto.mercadolivre.com.br/MLB-8262648946"
+      "ml_url": "https://produto.mercadolivre.com.br/MLB-8262648946",
+      "video": {
+        "src": "img/p/vegeta-ssj4/video.mp4",
+        "poster": "img/p/vegeta-ssj4/video-poster.jpg",
+        "alt": "Vídeo do Vegeta Super Saiyajin 4 girando na mão, visto de frente, de lado e de costas"
+      }
     },
     {
       "id": "muttley-15cm",
