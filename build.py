@@ -144,7 +144,7 @@ def dados_json(pre):
     cfg = {"instagram": CFG["instagram"], "whatsapp": WHATS, "local": LOCAL, "ga4": CFG.get("ga4_id", ""),
            "consentimento": CFG.get("analytics_exigir_consentimento", True), "privacidade": pre + "politicas/privacidade/"}
     cat = [{"id": p["id"], "nome": p["nome"], "preco": p["preco"], "categoria": p["categoria"],
-            "thumb": pre + p["galeria"][0]["src"] + "-600"} for p in PRODS]
+            "thumb": pre + p["galeria"][0]["src"] + "-600", **({"extras": p["extras"]} if p.get("extras") else {})} for p in PRODS]
     j = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
     return f'<script type="application/json" id="cfg">{j(cfg)}</script>\n<script type="application/json" id="catalogo">{j(cat)}</script>'
 
@@ -575,13 +575,14 @@ def produto(p):
     for v in p.get("variacoes") or []:
         ops = [o for o in v.get("opcoes", []) if o]
         if ops:   # só mostra o seletor quando existem opções reais cadastradas
-            foto_de = lambda o: next((i for i, g in enumerate(gal) if g["src"].endswith("-" + slug(o))), -1)
+            foto_de = lambda o: (p.get("fotos_opcao") or {}).get(o, next((i for i, g in enumerate(gal) if g["src"].endswith("-" + slug(o))), -1))
+            mais = lambda o: f' (+ {brl(p["extras"][o])})' if (p.get("extras") or {}).get(o) else ""
             botoes = ""
             for i, o in enumerate(ops):
                 f = foto_de(o)
                 mini = f'<img src="{pre}{gal[f]["src"]}-600.jpg" alt="" width="56" height="56" loading="lazy">' if f >= 0 else ""
                 botoes += (f'<label class="op{" com-foto" if mini else ""}"><input type="radio" name="opcao" value="{esc(o)}" data-foto="{f}"{" checked" if i == 0 else ""}>'
-                           f'<span>{mini}{esc(o)}</span></label>')
+                           f'<span>{mini}{esc(o)}{mais(o)}</span></label>')
             opcoes += f'<fieldset class="ops"><legend>{esc(v.get("nome", "Opção"))}</legend><div>{botoes}</div></fieldset>'
     disp_k = p.get("disponibilidade", "a_confirmar")
     indisp = disp_k == "indisponivel"

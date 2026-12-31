@@ -1390,6 +1390,98 @@
       "vitrine_grande": 0.7,
       "shopee_url": "https://shopee.com.br/product/328641179/58226394437",
       "ml_url": "https://produto.mercadolivre.com.br/MLB-8246803158"
+    },
+    {
+      "id": "porta-copo-harry-potter-stanley",
+      "nome": "Porta-copo Harry Potter para Stanley 473 ml",
+      "titulo": "Porta-copo Harry Potter, compatível com copo Stanley 473 ml (o copo não acompanha)",
+      "categoria": "utilidades",
+      "ordem": 0.4,
+      "destaque": true,
+      "ativo": true,
+      "preco_manual": 129.0,
+      "shopee": 149.9,
+      "img": "p/porta-copo-harry-potter-stanley/01-vermelho.jpg",
+      "galeria": [
+        {
+          "src": "img/p/porta-copo-harry-potter-stanley/01-vermelho",
+          "alt": "Porta-copo Harry Potter vermelho com detalhes dourados, tampa e alça, em fundo branco"
+        },
+        {
+          "src": "img/p/porta-copo-harry-potter-stanley/02-como-funciona",
+          "alt": "Passo a passo: abre a tampa, coloca o copo de 473 ml, fecha e põe o canudo. O copo não acompanha"
+        },
+        {
+          "src": "img/p/porta-copo-harry-potter-stanley/03-o-que-vem",
+          "alt": "O que vem: porta-copo com alça, tampa e canudo. O copo não vem"
+        },
+        {
+          "src": "img/p/porta-copo-harry-potter-stanley/04-preto",
+          "alt": "Porta-copo Harry Potter preto com detalhes dourados"
+        },
+        {
+          "src": "img/p/porta-copo-harry-potter-stanley/05-com-nome",
+          "alt": "Parte de trás com o rosto de óculos e a plaquinha com nome, no vermelho e no preto"
+        },
+        {
+          "src": "img/p/porta-copo-harry-potter-stanley/06-tampa",
+          "alt": "Tampa de rosca com o canudo"
+        },
+        {
+          "src": "img/p/porta-copo-harry-potter-stanley/07-fundo",
+          "alt": "Fundo com a plataforma 9 3/4"
+        },
+        {
+          "src": "img/p/porta-copo-harry-potter-stanley/08-medidas",
+          "alt": "Medidas do porta-copo"
+        },
+        {
+          "src": "img/p/porta-copo-harry-potter-stanley/09-acabamento-real",
+          "alt": "Foto real do acabamento da impressão 3D, na versão menor, para lata"
+        }
+      ],
+      "resumo": "17,6 cm · alça, tampa e canudo · o copo não acompanha",
+      "diferencial": "O seu copo com cara de escola de magia.",
+      "headline": "Você abre a tampa, coloca o seu copo de 473 ml dentro, fecha e bebe pelo canudo.",
+      "descricao": "Porta-copo com alça para quem já tem o copo térmico Stanley de cerveja de 473 ml. O copo não acompanha. Tem letras em relevo na frente, o rosto de óculos com o raio atrás, frase na tampa e a plataforma 9 3/4 embaixo. Na opção com nome, vai uma plaquinha com o nome que você escolher, de até 8 letras, sem acento, ç nem &. Escreva o nome na observação do pedido. Carregue pela alça sem girar nem balançar. Feito sob encomenda, com prazo combinado pelo WhatsApp. Peça feita de fã para fã, sem vínculo com os donos das marcas citadas.",
+      "caracteristicas": [
+        "O copo não acompanha",
+        "Vêm: porta-copo com alça, tampa de rosca e canudo transparente",
+        "Para o copo Stanley de cerveja de 473 ml, usado sem a tampa dele",
+        "Outro modelo: até 9,2 cm de largura na boca e 16,5 cm de altura",
+        "Tamanho: 17,6 cm de altura (21,4 cm com a alça em pé) × 10,8 cm (12,1 cm com a alça)",
+        "A torneirinha é só enfeite",
+        "Material: PLA, impresso em 3D",
+        "Lave à mão com água fria, e não deixe no sol nem no carro fechado"
+      ],
+      "selos": [],
+      "variacoes": [
+        {
+          "nome": "Cor e nome",
+          "opcoes": [
+            "Vermelho sem nome",
+            "Vermelho com nome",
+            "Preto sem nome",
+            "Preto com nome"
+          ]
+        }
+      ],
+      "extras": {
+        "Vermelho com nome": 15,
+        "Preto com nome": 15
+      },
+      "fotos_opcao": {
+        "Vermelho sem nome": 0,
+        "Vermelho com nome": 4,
+        "Preto sem nome": 3,
+        "Preto com nome": 4
+      },
+      "disponibilidade": "a_confirmar",
+      "seo_description": "Porta-copo Harry Potter com alça, tampa e canudo, para copo Stanley de 473 ml, impresso em 3D. O copo não acompanha. Compra direta com a Kaevy3D e retirada combinada em Serra–ES.",
+      "nota_fotos": "Imagens ilustrativas, feitas do projeto 3D. A última é foto real do acabamento, na versão menor, para lata.",
+      "palco": false,
+      "nome_curto": "Porta-copo Harry Potter",
+      "tamanho_card": "17,6 cm, para copo de 473 ml"
     }
   ]
 }

@@ -49,7 +49,8 @@
       document.body.appendChild(b);
     }
   }
-  const itemGA = (p, qtd = 1) => ({ item_id: p.id, item_name: p.nome, item_category: p.categoria, price: p.preco, quantity: qtd });
+  const un = (p, op) => p.preco + ((p.extras || {})[op] || 0);   // preço da opção escolhida (ex.: com nome, + R$ 15)
+  const itemGA = (p, qtd = 1, op = "") => ({ item_id: p.id, item_name: p.nome, item_category: p.categoria, price: un(p, op), quantity: qtd });
 
   /* imagens que falharem não quebram o card */
   window.addEventListener("error", e => {
@@ -228,7 +229,7 @@
       const q = qtd(), op = opcao() || "padrão, como nas fotos";
       const linhas = [
         "Olá! Quero fazer um pedido na Kaevy3D.", "",
-        `Produto: ${p.nome}`, `Cor/opção: ${op}`, `Quantidade: ${q}`, `Valor estimado: ${brl(p.preco * q)}`,
+        `Produto: ${p.nome}`, `Cor/opção: ${op}`, `Quantidade: ${q}`, `Valor estimado: ${brl(un(p, opcao()) * q)}`,
       ];
       if (obs && obs.value.trim()) linhas.push(`Observação: ${obs.value.trim()}`);
       linhas.push("", `Vi no site e gostaria de confirmar a disponibilidade e combinar a retirada em ${CFG.local}.`);
@@ -236,7 +237,7 @@
     };
     const atualizar = () => {
       if (qIn) qIn.value = qtd();
-      const tot = brl(p.preco * qtd());
+      const tot = brl(un(p, opcao()) * qtd());
       $$("[data-total]").forEach(el => el.textContent = tot);
       const pre = $("#resumo-texto"); if (pre) pre.textContent = montarResumo();
       if (CFG.whatsapp) $$("[data-pedir-whats]").forEach(a => a.href = `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(montarResumo())}`);
@@ -259,7 +260,7 @@
     $$("[data-pedir-insta]").forEach(a => a.addEventListener("click", async () => {
       const ok = await copiar(montarResumo());
       avisar(ok ? `Resumo copiado. Cole na conversa com @${CFG.instagram} para confirmar o pedido.` : "Não consegui copiar. Abra o resumo abaixo e copie manualmente.", !ok);
-      track("generate_lead", { canal: "instagram", currency: "BRL", value: p.preco * qtd(), items: [itemGA(p, qtd())] });
+      track("generate_lead", { canal: "instagram", currency: "BRL", value: un(p, opcao()) * qtd(), items: [itemGA(p, qtd(), opcao())] });
     }));
     $$("[data-copiar]").forEach(b => b.addEventListener("click", async () => {
       b.classList.add("carregando");
@@ -267,7 +268,7 @@
       avisar(ok ? "Resumo copiado." : "Não consegui copiar. Selecione o texto do resumo e copie.", !ok);
     }));
     $$("[data-pedir-whats]").forEach(a => a.addEventListener("click", () =>
-      track("generate_lead", { canal: "whatsapp", currency: "BRL", value: p.preco * qtd(), items: [itemGA(p, qtd())] })));
+      track("generate_lead", { canal: "whatsapp", currency: "BRL", value: un(p, opcao()) * qtd(), items: [itemGA(p, qtd(), opcao())] })));
     $$("[data-add-sacola]").forEach(b => b.addEventListener("click", () => {
       addSacola(p.id, qtd(), obs?.value.trim() || "", opcao());
       avisar("Adicionado à sacola."); abrirSacola();
@@ -301,7 +302,7 @@
   function addSacola(id, qtd, obs, opcao) {
     const l = ler(); const ex = l.find(i => i.id === id && (i.opcao || "") === (opcao || ""));
     if (ex) { ex.qtd = Math.min(20, ex.qtd + qtd); if (obs) ex.obs = obs; } else l.push({ id, qtd, obs, opcao });
-    gravar(l); renderSacola(); track("add_to_cart", { currency: "BRL", value: porId[id].preco * qtd, items: [itemGA(porId[id], qtd)] });
+    gravar(l); renderSacola(); track("add_to_cart", { currency: "BRL", value: un(porId[id], opcao) * qtd, items: [itemGA(porId[id], qtd, opcao)] });
   }
   let voltarFoco = null;
   function abrirSacola() { if (!sacolaEl) return; voltarFoco = document.activeElement; sacolaEl.inert = false; sacolaEl.classList.add("aberta"); veu.hidden = false; sacolaEl.querySelector("button")?.focus(); }
@@ -309,8 +310,8 @@
   function mensagemSacola(l) {
     const linhas = ["Olá! Quero fazer um pedido na Kaevy3D.", ""];
     let tot = 0;
-    l.forEach(i => { const p = porId[i.id]; const sub = p.preco * i.qtd; tot += sub;
-      linhas.push(`• ${p.nome}${i.opcao ? ` (${i.opcao})` : ""} — ${i.qtd} × ${brl(p.preco)} = ${brl(sub)}${i.obs ? `\n  Obs.: ${i.obs}` : ""}`); });
+    l.forEach(i => { const p = porId[i.id]; const sub = un(p, i.opcao) * i.qtd; tot += sub;
+      linhas.push(`• ${p.nome}${i.opcao ? ` (${i.opcao})` : ""} — ${i.qtd} × ${brl(un(p, i.opcao))} = ${brl(sub)}${i.obs ? `\n  Obs.: ${i.obs}` : ""}`); });
     linhas.push("", `Total estimado: ${brl(tot)}`, "", `Vi no site e gostaria de confirmar a disponibilidade e combinar a retirada em ${CFG.local} (sem entrega).`);
     return { texto: linhas.join("\n"), tot };
   }
@@ -322,7 +323,7 @@
     box.innerHTML = l.length ? "" : '<p class="mudo">Sua sacola está vazia.</p>';
     l.forEach((i, k) => {
       const p = porId[i.id]; const d = document.createElement("div"); d.className = "item";
-      d.innerHTML = `<img src="${p.thumb}.jpg" alt="" width="76" height="76"><div><b>${p.nome}</b><br><span class="mudo">${brl(p.preco)}${i.opcao ? ", " + i.opcao : ""}</span>
+      d.innerHTML = `<img src="${p.thumb}.jpg" alt="" width="76" height="76"><div><b>${p.nome}</b><br><span class="mudo">${brl(un(p, i.opcao))}${i.opcao ? ", " + i.opcao : ""}</span>
         <div class="lin"><div class="qtd"><button type="button" aria-label="Diminuir">−</button><input aria-label="Quantidade" type="number" min="1" max="20" value="${i.qtd}"><button type="button" aria-label="Aumentar">+</button></div>
         <button type="button" class="rem" aria-label="Remover ${p.nome}">Remover</button></div></div>`;
       const [menos, mais] = $$(".qtd button", d), inp = $("input", d);
